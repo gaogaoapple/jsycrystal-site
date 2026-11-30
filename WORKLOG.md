@@ -6,6 +6,32 @@
 
 ---
 
+## 2026-11-30 · 每周 SEO 复盘：OEM 页对齐可塘工厂口径，去掉指定承运和运输天数
+
+执行：Grok Bot 每周 SEO 复盘。GSC 定稿到 2026-11-27（太平洋日期）；11-28、11-29 尚未定稿。数据快照在 box 的 `/workspace/jsy-seo/weekly-2026-11-30.md`。
+
+### 数据（和上周比）
+- 近7天 11-21～11-27：233 曝光、4 点击、CTR 1.72%、平均排名 18.79。上周 11-14～11-20 是 89 / 1 / 1.12% / 18.35。曝光约 2.6 倍，点击 +3。
+- 近28天 10-31～11-27：451 曝光、7 点击、CTR 1.55%、平均 17.47。再往前 28 天 10-03～10-30 是 56 / 1 / 1.79% / 25.0。
+- 本周美国 130 曝光 0 点击（排名约 20）；4 次点击来自印度 3、巴哈马 1，都在移动端。可见搜索词仍全部 0 点击。`custom gemstone bracelet` 69 曝光、排名 17.13（上周 31 / 20.81）。
+- 落地页本周：首页 22 曝光 / 2 点击 / 排名 5.5；`/custom-gemstone-bracelet/` 129 / 1 / 17.53；`/wholesale-crystal-bracelets/` 25 / 0 / 23.4；`/personalized-initial-letter-bracelets/` 19 / 0 / 31.95（词 `usa letter bead bracelets wholesale`）；`/factory/` 7 / 1 / 4.43。OEM 页 6 曝光、排名 5（上周 9 曝光、排名 25.8）。
+- Sitemap：43 个 URL，最近提交/下载 2026-11-28 23:09（北京时间），0 错误 0 警告。`/d2c-brand-launch/` 已抓取未编入（11-29 00:06 抓取）。`/blog/` 和 `/blog/start-gemstone-bracelet-collection/` 已发现未编入、尚未抓取。定制页最近抓取仍是 11-21 23:01，11-26 起的标题和 100 件起订还没进 Google 缓存。OEM 页最近抓取 11-20 08:24，搜索摘要里还在出现旧的 10 件起订。
+- 核心词抽查（Web 搜索工具，不等于 Google 首页）：OEM / private label 能看到 jsycrystal.com；custom gemstone bracelets、wholesale natural stone bracelets 前几条看不到。
+
+### 本批改了什么、为什么
+1. `/oem-crystal-bracelet-manufacturer/` 正文、FAQ 和 JSON-LD 仍写“可塘合作工厂的独家海外代理 / Shanwei partner workshops”，以及 DHL/FedEx、7–10 天、25–35 天。这和 Apple 已定的对外口径（写 our factory in Ketang，不对外写没有自有厂）以及“报价 EXW、不预先指定承运商和运输天数”冲突。按工厂页已用句子改完，title / H1 / 100 件可混 / EXW 说明没改。
+2. `/factory/` 不再把交期数字指回 OEM 页；顺手修正 “Shanwei, Our quotes” 句号。
+3. OEM 页相关链接加了 `/blog/start-gemstone-bracelet-collection/`，方便已收录页把尚未抓取的博客页带给 Google。sitemap 里这两页 lastmod 改为 2026-11-30。
+
+没有再改定制、批发、字母珠页的 title：那三页 11-26～11-28 刚改过，Google 还没重新抓取定制页和字母珠页。没有提交测试询盘，没有对外发邮件。
+
+### 验证
+- `python3 tools/jsy_site.py check`：problems 0。
+- OEM / factory 页已无 partner workshops、exclusive overseas agent、DHL、FedEx、15–30 天交期、7–10 / 25–35 天运输。
+
+### 下周
+等 Google 重抓定制页、OEM 页、字母珠页后再看 CTR；观察 D2C 和博客是否编入；美国 130 曝光 0 点击，若重抓后 CTR 仍接近 0，再改摘要。
+
 ## 2026-11-29 · 首页首屏锁定最终口径
 
 Title 和 H1 仍是独立品牌与精品店的天然石饰品。首屏说明改成锁定句子：和客户一起开发，现有系列更好卖，并多出加购、送礼和利润空间。第一条手链可以打开合作，但不是上限。手链是最强项，不是天花板。“Complete your existing collection” 里同一句也改成开口而不是上限。叠戴、送礼、货架上认得出这三件事还在。
