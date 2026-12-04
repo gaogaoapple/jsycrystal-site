@@ -6,6 +6,14 @@
 
 ---
 
+## 2026-12-04 · 旅行团页补上静态页头的样式表
+
+`/travel-group-gifts/` 已改成 `header.jsx-hd`，但页面只引用了 `publication-20261109.css`，没有 `static-shell-20261109.css`。桌面顶栏因此挤在一起，报价按钮没样式，还露出手机 Menu。只在字体样式后面补上和其他静态页一样的 `<link rel="stylesheet" href="/assets/static-shell-20261109.css" />`。`tools/jsy_site.py` 的 `clean` 和 `shell` 现在会给带 jsx 页头、却缺这张样式表的静态页补上，避免下次重建丢掉。文案、起订、联系方式和别的页面没改。
+
+本地 1280×800：站名和副标题分行，导航有间距，Get a Quote 是深色按钮，Menu 不显示。`python3 tools/jsy_site.py check` problems 0。本批是新 PR，不合并。
+
+---
+
 ## 2026-12-04 · 页脚公开联系方式；批发 100 件、礼盒 10 套、样品 1 件
 
 Apple 于 2026-12-04 明确授权公开个人社交账号和这一个 WhatsApp 号码。同一分支 `cursor/hero-quote-order-8167`，不推 main。上一批的首屏顺序、询盘不传图、去掉 wellness studio 都保留。
