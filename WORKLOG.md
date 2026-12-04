@@ -6,6 +6,49 @@
 
 ---
 
+## 2026-12-04 · 页脚公开联系方式；批发 100 件、礼盒 10 套、样品 1 件
+
+Apple 于 2026-12-04 明确授权公开个人社交账号和这一个 WhatsApp 号码。同一分支 `cursor/hero-quote-order-8167`，不推 main。上一批的首屏顺序、询盘不传图、去掉 wellness studio 都保留。
+
+### 联系方式
+全站页脚，以及 `/contact/`、`/inquiry/` 的联系卡，列出：
+- Email marketing@jsycrystal.com
+- WhatsApp +86 136 8898 0405，链接 https://wa.me/8613688980405
+- Instagram https://www.instagram.com/caoapple451/
+- Facebook https://www.facebook.com/1407567829101501
+- LinkedIn https://www.linkedin.com/in/cao-apple-76379a403
+
+`injectHideStyle`、`static-shell` 的隐藏规则、`stripWhatsApp` 和点击拦截都改为放过这个官方号码。旧的无号码 WhatsApp 按钮仍隐藏。没有再写别的号码或账号。
+
+### 起订
+锁定的首页定位段没改。主视觉下另加一行：批发 100 pieces mixed per order；旅行团、活动和精品店小批量定制礼盒从 10 sets 起；样品从 1 piece 起。定制页同样写清这三档，没有把批发 100 改成 10，也没有写成 10 pieces。`/travel-group-gifts/` 改为静态页，避免旧 React 包把数量文案盖回去；页上写明礼盒 10 套、样品 1 件，批发手链仍是 100 件可混。
+
+### 验证
+`python3 tools/jsy_site.py check` problems 0。本地桌面：首页首屏仍是主视觉，Quick quote 在主视觉之后，三档起订在首屏可见。联系卡和页脚的 WhatsApp 为 inline-flex，点击没有被脚本拦住。没有提交测试询盘。
+
+---
+
+## 2026-12-04 · 首页首屏报价表改到主视觉后面；询盘不再承诺表单传图
+
+### 改了什么、为什么
+1. 首页桌面首屏被 Quick quote 占满，主视觉只剩一条。原因：`ensureQuickQuote()` 用 `section` 选择器，`#root` 里第一个 section 是空的通知区域，表单被插到主视觉前面。现在只认真正的 hero（`section.relative` / `min-h`），并放在「Complete your existing collection」之后、买家路径之前。锁定的首页定位段没有改。导航文案和浅色顶栏没有改。
+2. `/contact/` 和 `/inquiry/` 不再写可以在表单里附上参考图。文案改为表单不上传文件，参考图发到 marketing@jsycrystal.com。静态 HTML 和 `patchContactCopy`（`site-20261122.js`、`site-home-20261118.js`）一起改，避免脚本把旧句写回去。询盘页只保留一段 “To quote quickly…”。没有加文件上传控件。
+3. 首页 who-we-serve 和 `/wholesale-crystal-bracelets/` 去掉 “yoga and wellness studios” / “Wellness and yoga studios”（含批发页买家类型里的同一选项）。水晶店、精品店、礼品店和品牌保留。首页 Clear Quartz、Four Seasons Phantom Quartz 卡片补了 600×600 的 width/height。
+
+### 涉及文件
+`assets/site-home-20261118.js`、`assets/site-20261122.js`、`index.html`、`contact/index.html`、`inquiry/index.html`、`wholesale-crystal-bracelets/index.html`。
+
+### 验证
+- `node --check` 两个脚本通过；`python3 tools/jsy_site.py check` problems 0。
+- 本地桌面 1440×900：首屏是主视觉（标题、锁定导语、按钮、大图），Quick quote 在首屏之下。移动 390 宽同样是主视觉在前。
+- 联系页和询盘页各只有一段报价提示，正文指向 marketing@jsycrystal.com，没有 file 输入。批发页已无 yoga/wellness 受众句。
+- 没有提交测试询盘，没有推 main。本批是 PR，合并后才会上线。
+
+### 还剩什么
+合并并等 GitHub Pages 后再看正式首页首屏。
+
+---
+
 ## 2026-11-30 · 每周 SEO 复盘：OEM 页对齐可塘工厂口径，去掉指定承运和运输天数
 
 执行：Grok Bot 每周 SEO 复盘。GSC 定稿到 2026-11-27（太平洋日期）；11-28、11-29 尚未定稿。数据快照在 box 的 `/workspace/jsy-seo/weekly-2026-11-30.md`。

@@ -37,6 +37,7 @@ export const STATIC_ROUTES = new Set([
   '/d2c-brand-launch/',
   '/blog/',
   '/blog/start-gemstone-bracelet-collection/',
+  '/travel-group-gifts/',
 ]);
 export const FORM_NEXT = 'https://jsycrystal.com/thank-you/';
 export const PAGE_ROUTES = new Set([
@@ -231,11 +232,16 @@ export function upgradeInquiryForms(doc, win) {
       if (btn) btn.insertAdjacentElement('beforebegin', sell);
       else form.appendChild(sell);
     }
-    if (!(form.previousElementSibling && form.previousElementSibling.classList.contains('jsy-quote-note'))) {
+    const holder = form.parentElement;
+    const notes = holder ? [...holder.children].filter(el => el.classList && el.classList.contains('jsy-quote-note')) : [];
+    if (!notes.length) {
       const note = form.ownerDocument.createElement('p');
       note.className = 'jsy-quote-note';
       note.textContent = 'To quote quickly, tell us: your shop type and website, the style or stones, quantity, and the ship-to country and date you need it.';
       form.insertAdjacentElement('beforebegin', note);
+    } else {
+      for (const extra of notes.slice(1)) extra.remove();
+      if (form.previousElementSibling !== notes[0]) form.insertAdjacentElement('beforebegin', notes[0]);
     }
     // Reply SLA near submit
     if (!form.querySelector('.jsy-reply-sla')) {
@@ -360,15 +366,62 @@ export function ensureNeedCta(doc) {
 }
 
 
+const OFFICIAL_WA = '8613688980405';
+
+export function officialContactHTML() {
+  return `<ul class="jsy-official-contact" data-jsy-official="1">
+<li><a href="mailto:marketing@jsycrystal.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"></rect><path d="m3 7 9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.8"></path></svg><span>Email marketing@jsycrystal.com</span></a></li>
+<li><a href="https://wa.me/8613688980405" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a8 8 0 0 0-7 11.8L4 20l5.4-1A8 8 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8"></path></svg><span>WhatsApp +86 136 8898 0405</span></a></li>
+<li><a href="https://www.instagram.com/caoapple451/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"></rect><circle cx="12" cy="12" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"></circle></svg><span>Instagram</span></a></li>
+<li><a href="https://www.facebook.com/1407567829101501" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H8v3h2v7h3v-7h2.6l.4-3H13v-2c0-.6.4-1 1-1z" fill="currentColor"></path></svg><span>Facebook</span></a></li>
+<li><a href="https://www.linkedin.com/in/cao-apple-76379a403" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="9" width="3.2" height="11" fill="currentColor"></rect><circle cx="5.6" cy="5.5" r="1.6" fill="currentColor"></circle><path d="M10 9h3v1.6c.6-1 1.6-1.8 3.2-1.8 2.4 0 3.8 1.6 3.8 4.4V20h-3.2v-6.2c0-1.4-.5-2.3-1.7-2.3-1.3 0-2.1 1-2.1 2.5V20H10V9z" fill="currentColor"></path></svg><span>LinkedIn</span></a></li>
+</ul>`;
+}
+
+export function ensureOfficialContact(doc) {
+  const list = () => {
+    const wrap = doc.createElement('div');
+    wrap.innerHTML = officialContactHTML();
+    return wrap.firstElementChild;
+  };
+  const footer = doc.querySelector('footer');
+  if (footer && !footer.querySelector('[data-jsy-official]')) {
+    const email = footer.querySelector('a[href^="mailto:"]');
+    const stack = email && email.closest('.mt-6');
+    if (stack) stack.appendChild(list());
+    else if (email && email.parentElement) email.parentElement.insertAdjacentElement('afterend', list());
+    else footer.appendChild(list());
+  }
+  const card = doc.querySelector('.jsy-contact-card');
+  if (card && !card.querySelector('[data-jsy-official]')) {
+    const para = [...card.querySelectorAll('p')].find(p => !p.classList.contains('jsy-eyebrow'));
+    if (para) para.insertAdjacentElement('afterend', list());
+    else card.appendChild(list());
+  }
+}
+
+function keepOfficial(el) {
+  return !!(el && el.closest && el.closest('[data-jsy-official]'));
+}
+
 export function stripWhatsApp(root) {
   if (!root || !root.querySelectorAll) return;
-  for (const a of [...(root.querySelectorAll?.('a[href*="wa.me"]') ?? [])]) a.remove();
-  for (const el of [...(root.querySelectorAll?.('.jsy-whatsapp, .jsx-btn-wa, .jsy-phone') ?? [])]) el.remove();
+  for (const a of [...(root.querySelectorAll?.('a[href*="wa.me"]') ?? [])]) {
+    const href = a.getAttribute('href') || '';
+    if (href.includes(OFFICIAL_WA) || keepOfficial(a)) continue;
+    a.remove();
+  }
+  for (const el of [...(root.querySelectorAll?.('.jsy-whatsapp, .jsx-btn-wa, .jsy-phone') ?? [])]) {
+    if (keepOfficial(el)) continue;
+    el.remove();
+  }
   for (const btn of [...(root.querySelectorAll?.('button') ?? [])]) {
+    if (keepOfficial(btn)) continue;
     const t = (btn.textContent || '').toLowerCase();
     if (t.includes('whatsapp') || (t.includes('copy') && t.includes('number'))) btn.remove();
   }
   for (const el of [...(root.querySelectorAll?.('label, span, p, h1, h2, h3, li, summary, a') ?? [])]) {
+    if (keepOfficial(el)) continue;
     const text = el.textContent || '';
     if (!/whatsapp|wa\.me|8898 0405|136 8898/i.test(text)) continue;
     if (el.childElementCount > 0 && !/whatsapp/i.test(text)) continue;
@@ -394,7 +447,7 @@ function injectHideStyle(doc) {
   if (doc.getElementById('jsy-no-whatsapp-css')) return;
   const style = doc.createElement('style');
   style.id = 'jsy-no-whatsapp-css';
-  style.textContent = '.jsy-whatsapp,a[href*="wa.me"],.jsx-btn-wa,.jsy-phone{display:none!important}.jsy-contact-dock{position:fixed;right:16px;bottom:16px;z-index:60;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.jsy-contact-dock .jsy-dock-email,.jsy-contact-dock .jsy-dock-secondary{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;text-decoration:none;font-size:.88rem;box-shadow:0 8px 24px #0003}.jsy-contact-dock .jsy-dock-email{background:#292524;color:#fff}.jsy-contact-dock .jsy-dock-secondary{background:#fff;color:#1c1917;border:1px solid #e7e5e4}.jsy-honeypot{position:absolute;left:-9999px;height:0;width:0;opacity:0;}.jsy-qualify{display:grid;gap:10px;margin:12px 0;}.jsy-qualify label{display:flex;flex-direction:column;gap:4px;font-size:.9rem;}.jsy-qualify select,.jsy-qualify input[type=date]{padding:8px 10px;border:1px solid #e7e5e4;border-radius:6px;font:inherit;}.jsy-reply-sla{margin:8px 0 0;font-size:.9rem;color:#44403c;font-weight:600;}.jsy-need-near,.jsy-catalog-near{margin:0 0 12px;font-size:.92rem;}.jsy-need-near a,.jsy-catalog-near a{font-weight:600;}.jsx-cta-need,.jsx-cta-catalog{background:#fff!important;color:#1c1917!important;border:1px solid #d6d3d1;}.jsx-cta-need:hover,.jsx-cta-catalog:hover{background:#f5f5f4!important;}@media (max-width:980px){.jsx-hd .jsx-cta-need,.jsx-hd .jsx-cta-catalog{display:none}}';
+  style.textContent = '.jsy-whatsapp,.jsx-btn-wa,.jsy-phone,a[href*="wa.me"]:not([href*="8613688980405"]){display:none!important}.jsy-official-contact{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}.jsy-official-contact a,a[href*="8613688980405"]{display:inline-flex!important;align-items:center;gap:8px;color:inherit;text-decoration:none}.jsy-official-contact svg{width:16px;height:16px;flex:0 0 auto}.jsy-contact-dock{position:fixed;right:16px;bottom:16px;z-index:60;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.jsy-contact-dock .jsy-dock-email,.jsy-contact-dock .jsy-dock-secondary{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;text-decoration:none;font-size:.88rem;box-shadow:0 8px 24px #0003}.jsy-contact-dock .jsy-dock-email{background:#292524;color:#fff}.jsy-contact-dock .jsy-dock-secondary{background:#fff;color:#1c1917;border:1px solid #e7e5e4}.jsy-honeypot{position:absolute;left:-9999px;height:0;width:0;opacity:0;}.jsy-qualify{display:grid;gap:10px;margin:12px 0;}.jsy-qualify label{display:flex;flex-direction:column;gap:4px;font-size:.9rem;}.jsy-qualify select,.jsy-qualify input[type=date]{padding:8px 10px;border:1px solid #e7e5e4;border-radius:6px;font:inherit;}.jsy-reply-sla{margin:8px 0 0;font-size:.9rem;color:#44403c;font-weight:600;}.jsy-need-near,.jsy-catalog-near{margin:0 0 12px;font-size:.92rem;}.jsy-need-near a,.jsy-catalog-near a{font-weight:600;}.jsx-cta-need,.jsx-cta-catalog{background:#fff!important;color:#1c1917!important;border:1px solid #d6d3d1;}.jsx-cta-need:hover,.jsx-cta-catalog:hover{background:#f5f5f4!important;}@media (max-width:980px){.jsx-hd .jsx-cta-need,.jsx-hd .jsx-cta-catalog{display:none}}';
   doc.head.appendChild(style);
 }
 
@@ -519,8 +572,7 @@ export function patchContactCopy(doc) {
         .replace(/Start with\s*,?\s*or send your inquiry here[^.]*/gi, 'Use the form below — no email app needed')
         .replace(/Start with WhatsApp,?\s*or send your inquiry here[^.]*/gi, 'Use the form below — no email app needed')
         .replace(/Your contact\s*[·•]\s*Apple/gi, 'Your contact · JSY Crystal')
-        .replace(/You can share reference photos in\s*\.?/gi, 'You can attach reference photos or describe them in the form.')
-        .replace(/You can share reference photos in WhatsApp\.?/gi, 'You can attach reference photos or describe them in the form.')
+        .replace(/You can (?:share|attach|upload) reference photos[^.]*\.?/gi, 'This form does not upload files. Send reference photos to marketing@jsycrystal.com.')
         .replace(/\bHi,? Apple,?\s*/gi, '')
         .replace(/\s{2,}/g, ' ')
         .trim();
@@ -532,7 +584,18 @@ export function patchContactCopy(doc) {
   // Fix lead paragraph specifically
   const lead = root.querySelector('p.jsy-lead');
   if (lead) {
-    lead.textContent = 'Send our team a reference photo or a short brief. Use the form below — no email app needed.';
+    lead.textContent = 'Send our team a short brief in the form. This form does not upload files. Send reference photos to marketing@jsycrystal.com.';
+  }
+  const photoLine = 'This form does not upload files. Send reference photos to marketing@jsycrystal.com.';
+  for (const el of [...root.querySelectorAll('p, li')]) {
+    if (el.childElementCount) continue;
+    const t = el.textContent || '';
+    if (/attach reference photos|upload reference photos|photos in the form|share reference photos/i.test(t)) {
+      el.textContent = t
+        .replace(/You can (?:share|attach|upload) reference photos[^.]*\.?/gi, photoLine)
+        .replace(/\s{2,}/g, ' ')
+        .trim();
+    }
   }
 }
 
@@ -690,7 +753,7 @@ export function startPublication(win, doc, loadLegacy) {
     for (const record of records) {
       if (record.type === 'attributes') {
         normalizeLinks(record.target);
-        if (record.target.matches?.('a[href*="wa.me"]')) record.target.remove();
+        if (record.target.matches?.('a[href*="wa.me"]') && !(record.target.getAttribute('href') || '').includes('8613688980405')) record.target.remove();
       } else for (const node of record.addedNodes) {
         if (node.nodeType !== 1) continue;
         normalizeLinks(node);
@@ -703,6 +766,7 @@ export function startPublication(win, doc, loadLegacy) {
         ensureSubnav(doc);
         ensurePrimaryNav(doc);
         ensureFooterLinks(doc);
+      ensureOfficialContact(doc);
         removeCartUI(doc);
       }
     }
@@ -728,7 +792,7 @@ export function startPublication(win, doc, loadLegacy) {
         (anchor.target && anchor.target !== '_self')) return;
     const href = anchor.getAttribute('href');
     if (!href || href.startsWith('#')) return;
-    if (/wa\.me/i.test(href)) {
+    if (/wa\.me/i.test(href) && !href.includes('8613688980405')) {
       event.preventDefault();
       event.stopPropagation();
       return;
@@ -751,6 +815,7 @@ export function startPublication(win, doc, loadLegacy) {
   upgradeInquiryForms(doc, win);
   ensurePrimaryNav(doc);
   ensureFooterLinks(doc);
+      ensureOfficialContact(doc);
   removeCartUI(doc);
   bindInquiryScrollOffset(win, doc);
   if (isStatic) return;
@@ -766,6 +831,7 @@ export function startPublication(win, doc, loadLegacy) {
       upgradeInquiryForms(doc, win);
       ensurePrimaryNav(doc);
       ensureFooterLinks(doc);
+      ensureOfficialContact(doc);
       removeCartUI(doc);
       bindInquiryScrollOffset(win, doc);
       if (path === '/') {

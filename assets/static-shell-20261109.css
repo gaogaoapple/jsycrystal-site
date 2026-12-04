@@ -102,8 +102,11 @@ html[data-jsy-render-mode="static"] .jsy-inline-links a{color:#92600a}
 .jsx-mnav nav,.jsx-sec .jsx-facts{list-style:none}
 .jsx-sec ul.jsx-facts{padding-left:0}
 
-/* email-first: hide legacy WhatsApp UI */
-.jsy-whatsapp,a[href*="wa.me"],.jsx-btn-wa,.jsy-phone{display:none!important}
+/* Hide leftover WhatsApp buttons. The official wa.me/8613688980405 link stays visible. */
+.jsy-whatsapp,.jsx-btn-wa,.jsy-phone,a[href*="wa.me"]:not([href*="8613688980405"]){display:none!important}
+.jsy-official-contact{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.jsy-official-contact a,a[href*="8613688980405"]{display:inline-flex!important;align-items:center;gap:8px;color:inherit;text-decoration:none}
+.jsy-official-contact svg{width:16px;height:16px;flex:0 0 auto}
 .jsy-contact-dock .jsy-dock-email{background:#292524;color:#fff;display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:6px;text-decoration:none;font-size:.88rem}
 .jsy-contact-dock .jsy-dock-email:hover{background:#1c1917}
 
