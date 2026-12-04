@@ -19,6 +19,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://jsycrystal.com"
 EMAIL = "marketing@jsycrystal.com"
+WHATSAPP = "https://wa.me/8613688980405"
+INSTAGRAM = "https://www.instagram.com/caoapple451/"
+FACEBOOK = "https://www.facebook.com/1407567829101501"
+LINKEDIN = "https://www.linkedin.com/in/cao-apple-76379a403"
 SITE_JS = "/assets/site-20261122.js"
 SITE_HOME_JS = "/assets/site-home-20261118.js"
 STATIC_CSS = "/assets/static-shell-20261109.css"
@@ -38,6 +42,18 @@ NAV = [
 MAIL_ICON = ('<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">'
              '<rect x="3" y="5" width="18" height="14" rx="2"></rect>'
              '<path d="m3 7 9 7 9-7"></path></svg>')
+
+
+def official_contact_html():
+    """Public contacts Apple authorized on 2026-12-04. Do not use class jsy-whatsapp."""
+    return (
+        '<ul class="jsy-official-contact" data-jsy-official="1">'
+        f'<li><a href="mailto:{EMAIL}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"></rect><path d="m3 7 9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.8"></path></svg><span>Email {EMAIL}</span></a></li>'
+        f'<li><a href="{WHATSAPP}" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a8 8 0 0 0-7 11.8L4 20l5.4-1A8 8 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8"></path></svg><span>WhatsApp +86 136 8898 0405</span></a></li>'
+        f'<li><a href="{INSTAGRAM}" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"></rect><circle cx="12" cy="12" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"></circle></svg><span>Instagram</span></a></li>'
+        f'<li><a href="{FACEBOOK}" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H8v3h2v7h3v-7h2.6l.4-3H13v-2c0-.6.4-1 1-1z" fill="currentColor"></path></svg><span>Facebook</span></a></li>'
+        f'<li><a href="{LINKEDIN}" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="9" width="3.2" height="11" fill="currentColor"></rect><circle cx="5.6" cy="5.5" r="1.6" fill="currentColor"></circle><path d="M10 9h3v1.6c.6-1 1.6-1.8 3.2-1.8 2.4 0 3.8 1.6 3.8 4.4V20h-3.2v-6.2c0-1.4-.5-2.3-1.7-2.3-1.3 0-2.1 1-2.1 2.5V20H10V9z" fill="currentColor"></path></svg><span>LinkedIn</span></a></li>'
+        '</ul>')
 
 
 def header(current="", logo_top=False):
@@ -65,7 +81,8 @@ def footer():
         '<!--jsy:footer--><footer class="jsx-ft"><div class="jsx-ft-in">'
         '<div><p class="jsx-ft-name">JSY Crystal Jewelry</p>'
         '<p>We manufacture your bracelets at our factory in Ketang, Shanwei. One team runs your whole order: beads, findings, logo tags, cards, gift boxes and packaging.</p>'
-        f'<p><a href="mailto:{EMAIL}">{EMAIL}</a><br><a href="/inquiry/#inquiry-form">Send an inquiry</a></p></div>'
+        f'<p><a href="mailto:{EMAIL}">{EMAIL}</a><br><a href="/inquiry/#inquiry-form">Send an inquiry</a></p>'
+        f'{official_contact_html()}</div>'
         '<div><h3>Wholesale / B2B</h3><ul>'
         '<li><a href="/wholesale-crystal-bracelets/">Wholesale crystal bracelets</a></li>'
         '<li><a href="/tiger-eye-bracelets-wholesale/">Tiger eye bracelets</a></li>'
@@ -231,6 +248,7 @@ def raw_footer():
             f'<p><strong>JSY Crystal Jewelry</strong> — natural stone bracelet manufacturer in Shanwei, China. '
             f'Email <a href="mailto:{EMAIL}">{EMAIL}</a> · '
             '<a href="/inquiry/#inquiry-form">Send an inquiry</a></p>'
+            f'{official_contact_html()}'
             '<p><a href="/wholesale-crystal-bracelets/">Wholesale / B2B</a> · '
             '<a href="/custom-gemstone-bracelet/">Custom &amp; OEM</a> · '
             '<a href="/about/">About</a> · '
@@ -247,7 +265,11 @@ def rawshell():
     Keep a full nav + contact footer in it for crawlers and no-JS visitors."""
     for p in pages():
         s = p.read_text(encoding="utf-8")
-        if is_static(s) or p.name == "404.html" or url_of(p) == "/" or 'http-equiv="refresh"' in s:
+        if p.name == "404.html" or url_of(p) == "/" or 'http-equiv="refresh"' in s:
+            continue
+        # Static pages with a generated shell footer are handled by shell().
+        # A few static product pages still use the raw footer, and need the same contacts.
+        if is_static(s) and "<!--jsy:rawfooter-->" not in s and "<!--jsy:rawnav-->" not in s:
             continue
         o = s
         nav = raw_nav()

@@ -6,6 +6,28 @@
 
 ---
 
+## 2026-12-04 · 页脚公开联系方式；批发 100 件、礼盒 10 套、样品 1 件
+
+Apple 于 2026-12-04 明确授权公开个人社交账号和这一个 WhatsApp 号码。同一分支 `cursor/hero-quote-order-8167`，不推 main。上一批的首屏顺序、询盘不传图、去掉 wellness studio 都保留。
+
+### 联系方式
+全站页脚，以及 `/contact/`、`/inquiry/` 的联系卡，列出：
+- Email marketing@jsycrystal.com
+- WhatsApp +86 136 8898 0405，链接 https://wa.me/8613688980405
+- Instagram https://www.instagram.com/caoapple451/
+- Facebook https://www.facebook.com/1407567829101501
+- LinkedIn https://www.linkedin.com/in/cao-apple-76379a403
+
+`injectHideStyle`、`static-shell` 的隐藏规则、`stripWhatsApp` 和点击拦截都改为放过这个官方号码。旧的无号码 WhatsApp 按钮仍隐藏。没有再写别的号码或账号。
+
+### 起订
+锁定的首页定位段没改。主视觉下另加一行：批发 100 pieces mixed per order；旅行团、活动和精品店小批量定制礼盒从 10 sets 起；样品从 1 piece 起。定制页同样写清这三档，没有把批发 100 改成 10，也没有写成 10 pieces。`/travel-group-gifts/` 改为静态页，避免旧 React 包把数量文案盖回去；页上写明礼盒 10 套、样品 1 件，批发手链仍是 100 件可混。
+
+### 验证
+`python3 tools/jsy_site.py check` problems 0。本地桌面：首页首屏仍是主视觉，Quick quote 在主视觉之后，三档起订在首屏可见。联系卡和页脚的 WhatsApp 为 inline-flex，点击没有被脚本拦住。没有提交测试询盘。
+
+---
+
 ## 2026-12-04 · 首页首屏报价表改到主视觉后面；询盘不再承诺表单传图
 
 ### 改了什么、为什么
