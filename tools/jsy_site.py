@@ -203,8 +203,9 @@ def clean():
                 s = s.replace(old, SITE_HOME_JS)
             else:
                 s = s.replace(old, SITE_JS)
-        if is_static(s):
+        if is_static(s) and STATIC_CSS not in s:
             s = s.replace('href="/assets/publication-20261109.css"', f'href="{STATIC_CSS}"')
+        s = ensure_static_shell_css(s)
         s = lazy_images(s)
         if s != o:
             p.write_text(s, encoding="utf-8")
@@ -212,12 +213,37 @@ def clean():
 
 
 # ---------------------------------------------------------------- shell
+SHELL_CSS_LINK = f'<link rel="stylesheet" href="{STATIC_CSS}" />'
+
+
+def ensure_static_shell_css(s):
+    """Static pages that use the jsx header need the shell stylesheet.
+
+    shell() rewrites the header markup and does not touch <head>, so a page
+    converted to that header can otherwise keep only the publication bundle.
+    """
+    if not is_static(s) or STATIC_CSS in s:
+        return s
+    if "jsx-hd" not in s and "<!--jsy:header-->" not in s:
+        return s
+    font = s.find("fonts.googleapis.com/css2")
+    if font != -1:
+        end = s.find(">", font)
+        if end != -1:
+            return s[:end + 1] + "\n" + SHELL_CSS_LINK + s[end + 1:]
+    head = s.lower().find("</head>")
+    if head == -1:
+        return s
+    return s[:head] + SHELL_CSS_LINK + "\n" + s[head:]
+
+
 def shell():
     for p in pages():
         s = p.read_text(encoding="utf-8")
         if not is_static(s) or 'http-equiv="refresh"' in s or '<!--jsy:rawnav-->' in s:
             continue
         o = s
+        s = ensure_static_shell_css(s)
         cur = url_of(p)
         hdr = header(cur, logo_top='data-jsy-logo="top"' in s)
         if "<!--jsy:header-->" in s:
