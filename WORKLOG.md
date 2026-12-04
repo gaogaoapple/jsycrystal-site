@@ -6,6 +6,27 @@
 
 ---
 
+## 2026-12-04 · 首页首屏报价表改到主视觉后面；询盘不再承诺表单传图
+
+### 改了什么、为什么
+1. 首页桌面首屏被 Quick quote 占满，主视觉只剩一条。原因：`ensureQuickQuote()` 用 `section` 选择器，`#root` 里第一个 section 是空的通知区域，表单被插到主视觉前面。现在只认真正的 hero（`section.relative` / `min-h`），并放在「Complete your existing collection」之后、买家路径之前。锁定的首页定位段没有改。导航文案和浅色顶栏没有改。
+2. `/contact/` 和 `/inquiry/` 不再写可以在表单里附上参考图。文案改为表单不上传文件，参考图发到 marketing@jsycrystal.com。静态 HTML 和 `patchContactCopy`（`site-20261122.js`、`site-home-20261118.js`）一起改，避免脚本把旧句写回去。询盘页只保留一段 “To quote quickly…”。没有加文件上传控件。
+3. 首页 who-we-serve 和 `/wholesale-crystal-bracelets/` 去掉 “yoga and wellness studios” / “Wellness and yoga studios”（含批发页买家类型里的同一选项）。水晶店、精品店、礼品店和品牌保留。首页 Clear Quartz、Four Seasons Phantom Quartz 卡片补了 600×600 的 width/height。
+
+### 涉及文件
+`assets/site-home-20261118.js`、`assets/site-20261122.js`、`index.html`、`contact/index.html`、`inquiry/index.html`、`wholesale-crystal-bracelets/index.html`。
+
+### 验证
+- `node --check` 两个脚本通过；`python3 tools/jsy_site.py check` problems 0。
+- 本地桌面 1440×900：首屏是主视觉（标题、锁定导语、按钮、大图），Quick quote 在首屏之下。移动 390 宽同样是主视觉在前。
+- 联系页和询盘页各只有一段报价提示，正文指向 marketing@jsycrystal.com，没有 file 输入。批发页已无 yoga/wellness 受众句。
+- 没有提交测试询盘，没有推 main。本批是 PR，合并后才会上线。
+
+### 还剩什么
+合并并等 GitHub Pages 后再看正式首页首屏。
+
+---
+
 ## 2026-11-30 · 每周 SEO 复盘：OEM 页对齐可塘工厂口径，去掉指定承运和运输天数
 
 执行：Grok Bot 每周 SEO 复盘。GSC 定稿到 2026-11-27（太平洋日期）；11-28、11-29 尚未定稿。数据快照在 box 的 `/workspace/jsy-seo/weekly-2026-11-30.md`。

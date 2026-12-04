@@ -231,11 +231,16 @@ export function upgradeInquiryForms(doc, win) {
       if (btn) btn.insertAdjacentElement('beforebegin', sell);
       else form.appendChild(sell);
     }
-    if (!(form.previousElementSibling && form.previousElementSibling.classList.contains('jsy-quote-note'))) {
+    const holder = form.parentElement;
+    const notes = holder ? [...holder.children].filter(el => el.classList && el.classList.contains('jsy-quote-note')) : [];
+    if (!notes.length) {
       const note = form.ownerDocument.createElement('p');
       note.className = 'jsy-quote-note';
       note.textContent = 'To quote quickly, tell us: your shop type and website, the style or stones, quantity, and the ship-to country and date you need it.';
       form.insertAdjacentElement('beforebegin', note);
+    } else {
+      for (const extra of notes.slice(1)) extra.remove();
+      if (form.previousElementSibling !== notes[0]) form.insertAdjacentElement('beforebegin', notes[0]);
     }
     // Reply SLA near submit
     if (!form.querySelector('.jsy-reply-sla')) {
@@ -519,8 +524,7 @@ export function patchContactCopy(doc) {
         .replace(/Start with\s*,?\s*or send your inquiry here[^.]*/gi, 'Use the form below — no email app needed')
         .replace(/Start with WhatsApp,?\s*or send your inquiry here[^.]*/gi, 'Use the form below — no email app needed')
         .replace(/Your contact\s*[·•]\s*Apple/gi, 'Your contact · JSY Crystal')
-        .replace(/You can share reference photos in\s*\.?/gi, 'You can attach reference photos or describe them in the form.')
-        .replace(/You can share reference photos in WhatsApp\.?/gi, 'You can attach reference photos or describe them in the form.')
+        .replace(/You can (?:share|attach|upload) reference photos[^.]*\.?/gi, 'This form does not upload files. Send reference photos to marketing@jsycrystal.com.')
         .replace(/\bHi,? Apple,?\s*/gi, '')
         .replace(/\s{2,}/g, ' ')
         .trim();
@@ -532,7 +536,18 @@ export function patchContactCopy(doc) {
   // Fix lead paragraph specifically
   const lead = root.querySelector('p.jsy-lead');
   if (lead) {
-    lead.textContent = 'Send our team a reference photo or a short brief. Use the form below — no email app needed.';
+    lead.textContent = 'Send our team a short brief in the form. This form does not upload files. Send reference photos to marketing@jsycrystal.com.';
+  }
+  const photoLine = 'This form does not upload files. Send reference photos to marketing@jsycrystal.com.';
+  for (const el of [...root.querySelectorAll('p, li')]) {
+    if (el.childElementCount) continue;
+    const t = el.textContent || '';
+    if (/attach reference photos|upload reference photos|photos in the form|share reference photos/i.test(t)) {
+      el.textContent = t
+        .replace(/You can (?:share|attach|upload) reference photos[^.]*\.?/gi, photoLine)
+        .replace(/\s{2,}/g, ' ')
+        .trim();
+    }
   }
 }
 

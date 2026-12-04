@@ -360,7 +360,7 @@ export function buyerPathsHTML() {
     <p class="jsx-eyebrow">Who we work with</p>
     <h2 id="jsy-buyer-paths-title">Two clear paths to work with JSY</h2>
     <p class="jsy-buyer-paths-lead">One partner for both paths: custom programs for end clients, and wholesale plus private label for distributors — beads, tags, boxes and cards from one team.</p>
-    <p class="jsy-who-line">Crystal shops, boutiques, gift shops, yoga and wellness studios, online stores, and small brands.</p>
+    <p class="jsy-who-line">Crystal shops, boutiques, gift shops, online stores, and small brands.</p>
     <div class="jsy-buyer-paths-grid">
       <article class="jsy-buyer-card">
         <img src="/media/travel-group-gifts-concept.webp" alt="Natural stone bracelets prepared as travel and tour group gifts" width="640" height="400" loading="lazy" decoding="async">
@@ -468,7 +468,7 @@ export function ensureWhoWeWork(doc) {
   const lead = section.querySelector('.jsy-buyer-paths-lead');
   const line = doc.createElement('p');
   line.className = 'jsy-who-line';
-  line.textContent = 'Crystal shops, boutiques, gift shops, yoga and wellness studios, online stores, and small brands.';
+  line.textContent = 'Crystal shops, boutiques, gift shops, online stores, and small brands.';
   if (lead) lead.insertAdjacentElement('afterend', line);
   else section.querySelector('.jsy-buyer-paths-inner')?.appendChild(line);
 }
@@ -658,8 +658,7 @@ export function patchContactCopy(doc) {
         .replace(/Start with\s*,?\s*or send your inquiry here[^.]*/gi, 'Use the form below — no email app needed')
         .replace(/Start with WhatsApp,?\s*or send your inquiry here[^.]*/gi, 'Use the form below — no email app needed')
         .replace(/Your contact\s*[·•]\s*Apple/gi, 'Your contact · JSY Crystal')
-        .replace(/You can share reference photos in\s*\.?/gi, 'You can attach reference photos or describe them in the form.')
-        .replace(/You can share reference photos in WhatsApp\.?/gi, 'You can attach reference photos or describe them in the form.')
+        .replace(/You can (?:share|attach|upload) reference photos[^.]*\.?/gi, 'This form does not upload files. Send reference photos to marketing@jsycrystal.com.')
         .replace(/\bHi,? Apple,?\s*/gi, '')
         .replace(/\s{2,}/g, ' ')
         .trim();
@@ -671,7 +670,18 @@ export function patchContactCopy(doc) {
   // Fix lead paragraph specifically
   const lead = root.querySelector('p.jsy-lead');
   if (lead) {
-    lead.textContent = 'Send our team a reference photo or a short brief. Use the form below — no email app needed.';
+    lead.textContent = 'Send our team a short brief in the form. This form does not upload files. Send reference photos to marketing@jsycrystal.com.';
+  }
+  const photoLine = 'This form does not upload files. Send reference photos to marketing@jsycrystal.com.';
+  for (const el of [...root.querySelectorAll('p, li')]) {
+    if (el.childElementCount) continue;
+    const t = el.textContent || '';
+    if (/attach reference photos|upload reference photos|photos in the form|share reference photos/i.test(t)) {
+      el.textContent = t
+        .replace(/You can (?:share|attach|upload) reference photos[^.]*\.?/gi, photoLine)
+        .replace(/\s{2,}/g, ' ')
+        .trim();
+    }
   }
 }
 
@@ -769,13 +779,17 @@ export function removeCartUI(doc) {
 export function ensureQuickQuote(doc) {
   const path = doc.defaultView?.location?.pathname || '/';
   if (path !== '/' && path !== '') return;
-  if (doc.getElementById('jsy-quick-quote')) return;
   const root = doc.getElementById('root') || doc.body;
-  const hero = root.querySelector('section.relative, section[class*="min-h"], section');
-  const block = doc.createElement('section');
-  block.id = 'jsy-quick-quote';
-  block.style.cssText = 'padding:28px 20px 36px;background:#f7f5f2';
-  block.innerHTML = `<div style="max-width:720px;margin:0 auto;background:#fff;border:1px solid #e7e5e4;border-radius:16px;padding:22px 22px 18px">
+  // The first <section> in #root is the empty notifications region. A bare
+  // "section" selector inserts the form before the hero. Wait for the hero.
+  const hero = root.querySelector('section.relative, section[class*="min-h"]');
+  if (!hero) return;
+  let block = doc.getElementById('jsy-quick-quote');
+  if (!block) {
+    block = doc.createElement('section');
+    block.id = 'jsy-quick-quote';
+    block.style.cssText = 'padding:28px 20px 36px;background:#f7f5f2';
+    block.innerHTML = `<div style="max-width:720px;margin:0 auto;background:#fff;border:1px solid #e7e5e4;border-radius:16px;padding:22px 22px 18px">
 <p class="jsx-eyebrow">Quick quote</p>
 <h2 style="font-family:'Cormorant Garamond',serif;font-weight:500;font-size:1.8rem;margin:0 0 8px">Tell us what you need</h2>
 <p class="jsy-quote-note">To quote quickly, tell us: shop type and website, style or stones, quantity, ship-to country and date.</p>
@@ -792,8 +806,11 @@ export function ensureQuickQuote(doc) {
 <label>Your brand website / current collection link (optional)<input name="target_market_reference_sites" maxlength="300" placeholder="https://yourbrand.com"></label>
 <button class="jsy-primary" type="submit">Send quick quote</button>
 </form></div>`;
-  if (hero && hero.parentNode) hero.insertAdjacentElement('afterend', block);
-  else root.appendChild(block);
+  }
+  const collection = doc.getElementById('complete-collection');
+  const collectionFollowsHero = collection && (hero.compareDocumentPosition(collection) & 4);
+  const anchor = collectionFollowsHero ? collection : hero;
+  if (anchor.nextElementSibling !== block) anchor.insertAdjacentElement('afterend', block);
 }
 
 export function startPublication(win, doc, loadLegacy) {
