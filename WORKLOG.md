@@ -6,6 +6,16 @@
 
 ---
 
+## 2026-12-06 · 定制单起订改为 20 件可混
+
+Apple 要求定制单起订改为 20 pieces mixed。批发仍是 100 pieces mixed。旅行团、活动和精品店小批量定制礼盒仍是 10 sets。样品仍是 1 piece。报价仍是 EXW。没有改联系方式、导航、样式或锁定的首页定位段（该段仍以 “100 pieces mixed per order. Quotes are EXW.” 结束）。
+
+首页三档起订行、定制页（含 meta、Service/FAQ schema、导语、FAQ、可塘段）、包挂饰、OEM、贴牌、D2C 首单、旅行团定制手链、企业礼品、how-it-works、博客总述和进口指南里的定制起订，都改成定制 20 件可混。批发页、货盘页、字母珠、混金属、叠戴、虎眼、生辰石和各石种商品页的 100 件可混留下，因为那些句子说的是批发。`/travel-group-gifts/` 的 10 套和“批发手链仍是 100 件可混”没动。叠戴页“一套 2 或 3 件计入 100”没动。
+
+`python3 tools/jsy_site.py check` problems 0。本地首页三档行和定制页导语已核对。本批是新 PR，不合并。
+
+---
+
 ## 2026-12-04 · 旅行团页补上静态页头的样式表
 
 `/travel-group-gifts/` 已改成 `header.jsx-hd`，但页面只引用了 `publication-20261109.css`，没有 `static-shell-20261109.css`。桌面顶栏因此挤在一起，报价按钮没样式，还露出手机 Menu。只在字体样式后面补上和其他静态页一样的 `<link rel="stylesheet" href="/assets/static-shell-20261109.css" />`。`tools/jsy_site.py` 的 `clean` 和 `shell` 现在会给带 jsx 页头、却缺这张样式表的静态页补上，避免下次重建丢掉。文案、起订、联系方式和别的页面没改。

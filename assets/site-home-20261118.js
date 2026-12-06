@@ -581,7 +581,7 @@ export function patchHomeHeroCopy(doc) {
       if (shops) shops.insertAdjacentElement('beforebegin', moq);
       else if (ps[1]) ps[1].insertAdjacentElement('afterend', moq);
     }
-    moq.textContent = 'Wholesale: 100 pieces mixed per order. Travel group, event, and boutique small-batch custom gift boxes start at 10 sets. Samples start at 1 piece.';
+    moq.textContent = 'Custom orders start at 20 pieces mixed per order. Wholesale: 100 pieces mixed per order. Travel group, event, and boutique small-batch custom gift boxes start at 10 sets. Samples start at 1 piece.';
     const img = hero.querySelector('img');
     if (img) img.alt = 'Natural stone beads and finished bracelets';
     for (const a of [...hero.querySelectorAll('a')]) {
