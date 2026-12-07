@@ -494,9 +494,9 @@ export function ensureD2CBrandCard(doc) {
     const box = h3.parentElement;
     if (!box) continue;
     const p = [...box.querySelectorAll('p')].find(el => /brand/i.test(el.textContent || ''));
-    if (p && !/100-piece mixed first orders for new brands/.test(p.textContent || '')) {
+    if (p && !/20-piece mixed first orders for new brands/.test(p.textContent || '')) {
       const text = (p.textContent || '').replace(/\s+/g, ' ').trim().replace(/\.\s*$/, '');
-      p.textContent = text + '. 100-piece mixed first orders for new brands.';
+      p.textContent = text + '. 20-piece mixed first orders for new brands.';
     }
     const linked = box.closest('a[href="/d2c-brand-launch/"]') || box.querySelector('a[href="/d2c-brand-launch/"]');
     if (!linked && box.parentNode) {
@@ -581,7 +581,7 @@ export function patchHomeHeroCopy(doc) {
       if (shops) shops.insertAdjacentElement('beforebegin', moq);
       else if (ps[1]) ps[1].insertAdjacentElement('afterend', moq);
     }
-    moq.textContent = 'Wholesale: 100 pieces mixed per order. Travel group, event, and boutique small-batch custom gift boxes start at 10 sets. Samples start at 1 piece.';
+    moq.textContent = 'Custom orders start at 20 pieces mixed per order. Wholesale: 100 pieces mixed per order. Travel group, event, and boutique small-batch custom gift boxes start at 10 sets. Samples start at 1 piece.';
     const img = hero.querySelector('img');
     if (img) img.alt = 'Natural stone beads and finished bracelets';
     for (const a of [...hero.querySelectorAll('a')]) {

@@ -6,6 +6,22 @@
 
 ---
 
+## 2026-12-07 · D2C 标题和首页品牌卡改成 20 件首单
+
+同一 PR，未合并。`/d2c-brand-launch/` 的 title、og:title、twitter:title 从 “100-pc Mixed” 改为 “20-pc Mixed”。正文 “inside the 100-piece order” 改为 “inside the 20-piece order”。首页 Jewelry Brands 卡和 `site-home`、`home-image` 里的同一句改为 “20-piece mixed first orders for new brands”，避免脚本把 HTML 写回 100。锁定的首页定位段和批发 100 没改。
+
+---
+
+## 2026-12-06 · 定制单起订改为 20 件可混
+
+Apple 要求定制单起订改为 20 pieces mixed。批发仍是 100 pieces mixed。旅行团、活动和精品店小批量定制礼盒仍是 10 sets。样品仍是 1 piece。报价仍是 EXW。没有改联系方式、导航、样式或锁定的首页定位段（该段仍以 “100 pieces mixed per order. Quotes are EXW.” 结束）。
+
+首页三档起订行、定制页（含 meta、Service/FAQ schema、导语、FAQ、可塘段）、包挂饰、OEM、贴牌、D2C 首单、旅行团定制手链、企业礼品、how-it-works、博客总述和进口指南里的定制起订，都改成定制 20 件可混。批发页、货盘页、字母珠、混金属、叠戴、虎眼、生辰石和各石种商品页的 100 件可混留下，因为那些句子说的是批发。`/travel-group-gifts/` 的 10 套和“批发手链仍是 100 件可混”没动。叠戴页“一套 2 或 3 件计入 100”没动。
+
+`python3 tools/jsy_site.py check` problems 0。本地首页三档行和定制页导语已核对。本批是新 PR，不合并。
+
+---
+
 ## 2026-12-04 · 旅行团页补上静态页头的样式表
 
 `/travel-group-gifts/` 已改成 `header.jsx-hd`，但页面只引用了 `publication-20261109.css`，没有 `static-shell-20261109.css`。桌面顶栏因此挤在一起，报价按钮没样式，还露出手机 Menu。只在字体样式后面补上和其他静态页一样的 `<link rel="stylesheet" href="/assets/static-shell-20261109.css" />`。`tools/jsy_site.py` 的 `clean` 和 `shell` 现在会给带 jsx 页头、却缺这张样式表的静态页补上，避免下次重建丢掉。文案、起订、联系方式和别的页面没改。
