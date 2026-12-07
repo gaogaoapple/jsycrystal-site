@@ -494,9 +494,9 @@ export function ensureD2CBrandCard(doc) {
     const box = h3.parentElement;
     if (!box) continue;
     const p = [...box.querySelectorAll('p')].find(el => /brand/i.test(el.textContent || ''));
-    if (p && !/100-piece mixed first orders for new brands/.test(p.textContent || '')) {
+    if (p && !/20-piece mixed first orders for new brands/.test(p.textContent || '')) {
       const text = (p.textContent || '').replace(/\s+/g, ' ').trim().replace(/\.\s*$/, '');
-      p.textContent = text + '. 100-piece mixed first orders for new brands.';
+      p.textContent = text + '. 20-piece mixed first orders for new brands.';
     }
     const linked = box.closest('a[href="/d2c-brand-launch/"]') || box.querySelector('a[href="/d2c-brand-launch/"]');
     if (!linked && box.parentNode) {

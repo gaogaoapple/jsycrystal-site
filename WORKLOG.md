@@ -6,6 +6,12 @@
 
 ---
 
+## 2026-12-07 · D2C 标题和首页品牌卡改成 20 件首单
+
+同一 PR，未合并。`/d2c-brand-launch/` 的 title、og:title、twitter:title 从 “100-pc Mixed” 改为 “20-pc Mixed”。正文 “inside the 100-piece order” 改为 “inside the 20-piece order”。首页 Jewelry Brands 卡和 `site-home`、`home-image` 里的同一句改为 “20-piece mixed first orders for new brands”，避免脚本把 HTML 写回 100。锁定的首页定位段和批发 100 没改。
+
+---
+
 ## 2026-12-06 · 定制单起订改为 20 件可混
 
 Apple 要求定制单起订改为 20 pieces mixed。批发仍是 100 pieces mixed。旅行团、活动和精品店小批量定制礼盒仍是 10 sets。样品仍是 1 piece。报价仍是 EXW。没有改联系方式、导航、样式或锁定的首页定位段（该段仍以 “100 pieces mixed per order. Quotes are EXW.” 结束）。
