@@ -6,6 +6,14 @@
 
 ---
 
+## 2026-12-08 · 定制信任加深：报价前对齐清单 + FAQ（匿名路径）
+
+在 PR #41 六步之上加深，不改 title / H1 / 首屏。
+
+`/how-it-works/` 新增 `#before-we-quote`：Before we quote, we align（珠径↔吊牌、正面浮雕、背面素面/刻字、现成件 vs 新模、概念图 vs 开模图、防护包装默认、产前样）；短匿名开发路径；FAQ 增补 logo 细节 / 何时开模 / 要不要礼盒。`/inquiry/` 与 `/custom-gemstone-bracelet/` 次级链到该锚点。无客户可识别信息、无实验室证书、模具句仍为 quote 确认留模、无黄铜 1000 起订。
+
+---
+
 ## 2026-12-08 · 匿名定制对齐流程写进 how-it-works、询盘和 About 次级段
 
 没有新页面，没有改 title / H1。批发页没动。OEM 和定制页只加了一句指向 how-it-works 的文字链，黄铜和 onyx FAQ 没重排。
