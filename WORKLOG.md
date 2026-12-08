@@ -6,6 +6,10 @@
 
 ---
 
+## 2026-12-08 · how-it-works 配图换成定制流程概念图
+
+Apple 指出 `/how-it-works/` 讲定制流程，配图却像批发商品橱窗。hero 和五步图全部换成同一套新生成的黑玛瑙＋空白圆形黄铜吊牌概念图：hero 工作台＋铅笔草图；1 询盘 手机参考图＋打印参考图＋草图；2 报价 卡尺量吊牌＋带尺寸箭头的草图；3 样品 单条产前样＋空白吊牌；4 生产 工作台多条同款＋放大镜质检；5 EXW 自封袋＋纸箱＋气泡膜防护包装（去掉礼盒图）。`#aligned-spec` 加「左：参考图 / 右：实物样＋不同珠径与吊牌」对比图，`#before-we-quote` 清单后加五金选项图。alt 均以 “Concept image:” 开头，图注不写 “Concept image.”。og/twitter image 同步换成新 hero。title / H1 / MOQ / EXW 文案未改。`python3 tools/jsy_site.py check` problems 0。
+
 ## 2026-12-08 · 定制信任加深：报价前对齐清单 + FAQ（匿名路径）
 
 在 PR #41 六步之上加深，不改 title / H1 / 首屏。
