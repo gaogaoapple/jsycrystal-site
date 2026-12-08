@@ -41,6 +41,7 @@ export const STATIC_ROUTES = new Set([
   '/inquiry/',
   '/contact/',
   '/projects/',
+  '/privacy/',
 ]);
 export const FORM_NEXT = 'https://jsycrystal.com/thank-you/';
 export const PAGE_ROUTES = new Set([
@@ -284,6 +285,14 @@ export function upgradeInquiryForms(doc, win) {
     }
     const product = productNameFor(doc, path);
     if (product) rememberProduct(form, product, false);
+    if (!form.querySelector('a[href="/privacy/"]')) {
+      const privacy = form.ownerDocument.createElement('p');
+      privacy.className = 'jsy-small';
+      privacy.innerHTML = '<a href="/privacy/">Privacy policy</a>';
+      const btn = form.querySelector('button[type="submit"], button.jsy-primary');
+      if (btn) btn.insertAdjacentElement('afterend', privacy);
+      else form.appendChild(privacy);
+    }
   }
   // /inquiry/?intent=catalog still works, but is treated as a general inquiry (no catalog wording).
 }

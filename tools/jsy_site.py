@@ -105,7 +105,7 @@ def footer():
         '<li><a href="/gemstone-bracelet-bead-size-guide/">Bead size guide</a></li>'
         '<li><a href="/choose-gemstone-bracelet-wholesale-supplier/">Choosing a supplier</a></li>'
         '<li><a href="/inquiry/">Get a quote</a></li></ul></div>'
-        '</div><small style="max-width:1180px;margin:0 auto;padding:0 24px 24px">© 2026 JSY Crystal · 汕尾市晶燊缘珠宝有限公司</small></footer>'
+        '</div><small style="max-width:1180px;margin:0 auto;padding:0 24px 24px">© 2026 Shanwei Jingshenyuan Jewelry Co., Ltd. · 汕尾市晶燊缘珠宝有限公司 · <a href="/privacy/">Privacy</a></small></footer>'
         '<nav class="jsy-contact-dock" aria-label="Quick contact">'
         f'<a class="jsy-dock-email" href="mailto:{EMAIL}">{MAIL_ICON}Email us</a>'
         '<a class="jsy-dock-secondary" href="/inquiry/#inquiry-form">Send inquiry</a></nav><!--/jsy:footer-->')

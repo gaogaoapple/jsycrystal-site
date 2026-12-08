@@ -209,6 +209,14 @@ export function upgradeInquiryForms(doc, win) {
       p.textContent = 'Tell us your quantity, stones, packaging and timeline. We reply within 24 business hours with suggestions and next steps.';
       if (!old) form.insertAdjacentElement('beforebegin', p);
     }
+    if (!form.querySelector('a[href="/privacy/"]')) {
+      const privacy = form.ownerDocument.createElement('p');
+      privacy.className = 'jsy-small';
+      privacy.innerHTML = '<a href="/privacy/">Privacy policy</a>';
+      const btn = form.querySelector('button[type="submit"], button.jsy-primary');
+      if (btn) btn.insertAdjacentElement('afterend', privacy);
+      else form.appendChild(privacy);
+    }
   }
   // /inquiry/?intent=catalog still works, but is treated as a general inquiry (no catalog wording).
 }
