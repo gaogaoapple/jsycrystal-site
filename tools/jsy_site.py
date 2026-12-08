@@ -31,6 +31,7 @@ LOGO_TOP = "/media/jsy-crystal-jewelry-logo-top-160.webp"  # upper half of the b
 SKIP_DIRS = {".git", "tools", "assets", "media", "fonts", "manus-storage", "__manus__", "docs", "content"}
 
 NAV = [
+    ("/shop/", "Products"),
     ("/wholesale-crystal-bracelets/", "Wholesale / B2B"),
     ("/custom-gemstone-bracelet/", "Custom & OEM"),
     ("/private-label-jewelry/", "Private Label"),

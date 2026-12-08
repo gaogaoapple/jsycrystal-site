@@ -6,6 +6,18 @@
 
 ---
 
+## 2026-12-08 · P0 买家体验：养护口径、四张旧产品页、重复页脚、首屏和商店筛选
+
+1. 金属配件不再写绝对 waterproof / tarnish-free / rust-proof。天然石仍写不防水。涉及叠戴、包挂饰、手机挂饰、链条、车挂、混金属、字母珠。
+2. 四季幽灵、金发晶、金曜石、银曜石四页改成和紫水晶页同一套静态模板：规格、FAQ、内嵌询盘。删掉 Shopify 的 “Example configuration: 10mm / Default Title”。金/银曜石珠径统一写成 6–12 mm。title 和 H1 保留。
+3. inquiry、contact、projects 标成 static，避免 React 再画一套页脚和浮动条。询盘页不再叠圆形 logo。博客文 H1 补了深色衬线样式，标题文字没改。
+4. 首页导语缩短，仍以 “100 pieces mixed per order. Quotes are EXW.” 结束。主图遮罩加深，hero 留出顶栏高度。浮动 Email / Send inquiry 给正文留出底部空隙。
+5. 顶栏增加 Products → /shop/。首页页脚按石种的 `/shop/?filter=` 改成真实产品页。商店页加了可切换的分类按钮，并认 `?filter=`。
+
+没有公开价格，没有 DDP，没有新工厂照片。`python3 tools/jsy_site.py check` problems 0。
+
+---
+
 ## 2026-12-08 · 定制页改为接受个人定制手链
 
 Apple 说「我们接受个人定制」。`/custom-gemstone-bracelet/` 的 FAQ「Do you make custom gemstone bracelets for individual orders?」可见正文和 FAQPage JSON-LD 都从 No 改为 Yes：接受个人定制水晶手链，同时也服务商店、精品店和品牌。导语和 EXW 说明里的 “We don't take single retail orders.” 一并去掉。起订数字未改：定制 20 件可混、批发 100 件可混、礼盒 10 套、样品 1 件。title 和 H1 未改。全库没有第二处同样的拒绝句。`python3 tools/jsy_site.py check` problems 0。
