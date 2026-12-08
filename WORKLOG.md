@@ -6,6 +6,12 @@
 
 ---
 
+## 2026-12-08 · 定制页改为接受个人定制手链
+
+Apple 说「我们接受个人定制」。`/custom-gemstone-bracelet/` 的 FAQ「Do you make custom gemstone bracelets for individual orders?」可见正文和 FAQPage JSON-LD 都从 No 改为 Yes：接受个人定制水晶手链，同时也服务商店、精品店和品牌。导语和 EXW 说明里的 “We don't take single retail orders.” 一并去掉。起订数字未改：定制 20 件可混、批发 100 件可混、礼盒 10 套、样品 1 件。title 和 H1 未改。全库没有第二处同样的拒绝句。`python3 tools/jsy_site.py check` problems 0。
+
+---
+
 ## 2026-12-08 · how-it-works 配图换成定制流程概念图
 
 Apple 指出 `/how-it-works/` 讲定制流程，配图却像批发商品橱窗。hero 和五步图全部换成同一套新生成的黑玛瑙＋空白圆形黄铜吊牌概念图：hero 工作台＋铅笔草图；1 询盘 手机参考图＋打印参考图＋草图；2 报价 卡尺量吊牌＋带尺寸箭头的草图；3 样品 单条产前样＋空白吊牌；4 生产 工作台多条同款＋放大镜质检；5 EXW 自封袋＋纸箱＋气泡膜防护包装（去掉礼盒图）。`#aligned-spec` 加「左：参考图 / 右：实物样＋不同珠径与吊牌」对比图，`#before-we-quote` 清单后加五金选项图。alt 均以 “Concept image:” 开头，图注不写 “Concept image.”。og/twitter image 同步换成新 hero。title / H1 / MOQ / EXW 文案未改。`python3 tools/jsy_site.py check` problems 0。
