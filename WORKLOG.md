@@ -6,6 +6,16 @@
 
 ---
 
+## 2026-12-08 · 匿名定制对齐流程写进 how-it-works、询盘和 About 次级段
+
+没有新页面，没有改 title / H1。批发页没动。OEM 和定制页只加了一句指向 how-it-works 的文字链，黄铜和 onyx FAQ 没重排。
+
+`/how-it-works/` 五步之后新增 H2 “From a reference photo to an aligned spec”，六步：You send a reference；We confirm the boundary；We mark the gap between the concept and the piece；We lock the hardware rules；You reply, and we adjust；Then an itemized EXW quote。删掉步骤 3、5 正文开头的 “Concept image.”，步骤 4 的 “We” 改为 “we”。表单上方 H2 “What to include in your first email”。`/inquiry/` 用同一清单。`/about/` 删掉 “This is a short buying path, not a case study.”，换成定制开发对齐的短段，并链到 how-it-works。现有询盘按钮和 marketing@ 保留。
+
+没有客户真名、公开价、DDP、实验室检测，也没有写模具免费保留。sitemap 里 how-it-works、inquiry、about 的 lastmod 改为 2026-12-08。`python3 tools/jsy_site.py check` problems 0。本批是新 PR，不合并。
+
+---
+
 ## 2026-12-08 · OEM / 定制页写明黄铜吊饰和玛瑙可询
 
 没有新页面，没有改 title。定制 20 / 批发 100 / 礼盒 10 套 / 样品 1 件、EXW、锁定的首页定位段都没改。没有写实验室检测、价格、925 银或珍珠。
