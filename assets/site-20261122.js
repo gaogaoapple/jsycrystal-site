@@ -134,12 +134,14 @@ function optionalFieldsHTML() {
 <option value="brand/private label">Brand / private label</option>
 <option value="other">Other</option>
 </select></label>
-<label>Quantity band (optional)<select name="quantity_band">
+<label>Quantity (optional)<select name="quantity_band">
 <option value="">Select…</option>
-<option value="20-99">20–99</option><option value="100-199">100–199</option>
-
-<option value="200-999">200–999</option>
-<option value="1000+">1000+</option>
+<option value="sample-1">Sample, from 1 piece</option>
+<option value="gift-boxes-10">Gift boxes, from 10 sets</option>
+<option value="custom-20-99">Custom, 20–99 pieces mixed</option>
+<option value="wholesale-100-199">Wholesale, 100–199 pieces mixed</option>
+<option value="wholesale-200-999">Wholesale, 200–999 pieces mixed</option>
+<option value="wholesale-1000+">Wholesale, 1000+ pieces mixed</option>
 </select></label>
 <label>Needed by (optional)<input type="date" name="needed_by"/></label>
 <label>Packaging needed (optional)<select name="packaging_needed">
@@ -164,7 +166,7 @@ function ensureD2CInquiryFields(form, precheck) {
   }
   if (!form.querySelector('[name="target_market_reference_sites"]')) {
     const label = doc.createElement('label');
-    label.innerHTML = 'Your brand website / current collection link (optional)<input name="target_market_reference_sites" maxlength="300" placeholder="https://yourbrand.com">';
+    label.innerHTML = 'Website (optional)<input name="target_market_reference_sites" maxlength="300" placeholder="https://yourbrand.com">';
     const btn = form.querySelector('button[type="submit"], button.jsy-primary');
     if (btn) btn.insertAdjacentElement('beforebegin', label);
     else form.appendChild(label);
@@ -251,7 +253,7 @@ export function upgradeInquiryForms(doc, win) {
       const btn = form.querySelector('button[type="submit"], button.jsy-primary');
       const sla = form.ownerDocument.createElement('p');
       sla.className = 'jsy-reply-sla';
-      sla.textContent = 'We reply as soon as possible';
+      sla.textContent = 'We reply within 24 business hours';
       if (btn && btn.parentNode) btn.insertAdjacentElement('afterend', sla);
       else form.appendChild(sla);
     }
@@ -261,15 +263,58 @@ export function upgradeInquiryForms(doc, win) {
       const old = section.querySelector('.jsy-catalog-near, .jsy-need-near');
       const p = old || form.ownerDocument.createElement('p');
       p.className = 'jsy-need-near';
-      let helper = 'Tell us your quantity, stones, packaging and timeline. We\'ll reply as soon as possible with suggestions and next steps.';
+      let helper = 'Tell us your quantity, stones, packaging and timeline. We reply within 24 business hours with suggestions and next steps.';
       if (/\/custom-gemstone-bracelet\/?/.test(path)) {
         helper = 'Start with your shop type, the style you want, and your estimated quantity. Add stones, tags or packaging if you already know them.';
       }
       p.textContent = helper;
       if (!old) form.insertAdjacentElement('beforebegin', p);
     }
+    for (const extra of [...form.querySelectorAll('input[name="quantity"]')]) extra.closest('label')?.remove();
+    const photo = 'This form does not upload files. Send reference photos to marketing@jsycrystal.com.';
+    const parent = form.parentElement;
+    if (parent && !form.dataset.jsyQuick) {
+      const mentions = [...parent.children].filter(el => el !== form && /does not upload files/i.test(el.textContent || ''));
+      if (!mentions.length) {
+        const note = form.ownerDocument.createElement('p');
+        note.className = 'jsy-photo-note';
+        note.textContent = photo;
+        form.insertAdjacentElement('beforebegin', note);
+      }
+    }
+    const product = productNameFor(doc, path);
+    if (product) rememberProduct(form, product, false);
   }
   // /inquiry/?intent=catalog still works, but is treated as a general inquiry (no catalog wording).
+}
+
+function productNameFor(doc, path) {
+  const asks = [...doc.querySelectorAll('a[href*="#inquiry-form"]')].map(a => {
+    const text = (a.textContent || '').replace(/\s+/g, ' ').trim();
+    const match = text.match(/^Ask about\s+(.+?)(?:\s*→)?$/i);
+    return match ? match[1].trim() : '';
+  }).filter(Boolean);
+  if (asks.length === 1) return asks[0];
+  if (asks.length > 1) return '';
+  if (!/\/products\//.test(path || '')) return '';
+  const h1 = (doc.querySelector('h1')?.textContent || '').replace(/\s+/g, ' ').trim();
+  return h1 && h1.length < 80 ? h1 : '';
+}
+
+function rememberProduct(form, product, force) {
+  if (!product) return;
+  let input = form.querySelector('input[name="product"]');
+  if (!input) {
+    input = form.ownerDocument.createElement('input');
+    input.type = 'hidden';
+    input.name = 'product';
+    form.appendChild(input);
+  }
+  if (force || !input.value) input.value = product;
+  const message = form.querySelector('[name="message"]');
+  if (message && (force || !message.value.trim())) message.value = `Asking about ${product}. `;
+  const subject = form.querySelector('input[name="_subject"]');
+  if (subject && (force || subject.value === 'Website inquiry')) subject.value = `Website inquiry – ${product}`;
 }
 
 export function rewriteCatalogAndPrices(doc) {
@@ -310,7 +355,7 @@ export function rewriteCatalogAndPrices(doc) {
     if (!text) continue;
     let next = text
       .replace(/we'll email you our catalog and price ranges within 24 hours\.?/ig, '')
-      .replace(/Leave your email and a short note\. We'll email you our catalog and price ranges within 24 hours\. No PDF download on this page yet\./ig, 'Tell us your quantity, stones, packaging and timeline. We\'ll reply as soon as possible with suggestions and next steps.')
+      .replace(/Leave your email and a short note\. We'll email you our catalog and price ranges within 24 hours\. No PDF download on this page yet\./ig, 'Tell us your quantity, stones, packaging and timeline. We reply within 24 business hours with suggestions and next steps.')
       .replace(/Request our catalog & price ranges/ig, 'Tell us what you need')
       .replace(/Pick stones and styles from our catalog/ig, 'Pick stones and styles from our existing range')
       .replace(/\ba catalog style\b/ig, 'a standard style')
@@ -587,7 +632,7 @@ export function patchContactCopy(doc) {
   // Fix lead paragraph specifically
   const lead = root.querySelector('p.jsy-lead');
   if (lead) {
-    lead.textContent = 'Send our team a short brief in the form. This form does not upload files. Send reference photos to marketing@jsycrystal.com.';
+    lead.textContent = 'Send our team a short brief in the form.';
   }
   const photoLine = 'This form does not upload files. Send reference photos to marketing@jsycrystal.com.';
   for (const el of [...root.querySelectorAll('p, li')]) {
@@ -794,6 +839,11 @@ export function startPublication(win, doc, loadLegacy) {
     const anchor = event.target?.closest?.('a[href]');
     if (!anchor || anchor.hasAttribute('download') ||
         (anchor.target && anchor.target !== '_self')) return;
+    const ask = (anchor.textContent || '').replace(/\s+/g, ' ').trim().match(/^Ask about\s+(.+?)(?:\s*→)?$/i);
+    if (ask) {
+      const form = doc.getElementById('inquiry-form') || doc.querySelector('form[action*="formsubmit.co"]');
+      if (form) rememberProduct(form, ask[1].trim(), true);
+    }
     const href = anchor.getAttribute('href');
     if (!href || href.startsWith('#')) return;
     if (/wa\.me/i.test(href) && !href.includes('8613688980405')) {
