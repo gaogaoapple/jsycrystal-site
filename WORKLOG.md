@@ -6,6 +6,17 @@
 
 ---
 
+## 2026-12-08 · 页脚法律名、隐私页和询盘前订单条款
+
+1. 页脚法律名统一成英文在前：Shanwei Jingshenyuan Jewelry Co., Ltd.，中文「汕尾市晶燊缘珠宝有限公司」只跟在旁边一次。页脚里的地点写成 Ketang, Shanwei。首页页脚和 React 页脚同一句。
+2. 新增 `/privacy/`。表单上的 Privacy 链到这一页，不再只链 FormSubmit 的 privacy.pdf。表单仍由 FormSubmit 把询盘发到 marketing@jsycrystal.com。
+3. 批发页、定制页和主要产品页加了询盘前的订单条款表：定制 20 件可混、批发 100 件可混、礼盒 10 套起、样品 1 件起。样品费可在报价里约定抵扣大货。生产时间写 confirmed on the quote。付款在报价里确认。运输只写 EXW Ketang, Shanwei，承运按订单谈。没有公开价格，没有 DDP。
+4. 正式 HTML 和正在使用的脚本里没有剩下的 “as soon as possible” 回复口径。旧的回滚脚本未改。
+
+`python3 tools/jsy_site.py check` problems 0。
+
+---
+
 ## 2026-12-08 · P1 询盘表单、起订口径和珠数对照
 
 1. 询盘只留一条数量：去掉手填数量，数量下拉改成样品 1 件、礼盒 10 套、定制 20–99 件可混、批发 100 起。20–99 标成定制，不再像批发从 20 起。首页快捷表单不再把数量和网址写在同一个框里；询盘和联系页品牌与网址分成两栏，只留一个网址框。
