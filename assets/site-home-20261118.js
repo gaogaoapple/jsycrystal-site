@@ -112,7 +112,7 @@ function optionalFieldsHTML() {
 </select></label>
 <label>Quantity band (optional)<select name="quantity_band">
 <option value="">Select…</option>
-<option value="100-199">100–199</option>
+<option value="20-99">20–99</option><option value="100-199">100–199</option>
 
 <option value="200-999">200–999</option>
 <option value="1000+">1000+</option>

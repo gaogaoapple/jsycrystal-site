@@ -6,6 +6,21 @@
 
 ---
 
+## 2026-12-07 · 基准优化：交期口径、数量档、包挂饰规格、批发 FAQ、站内路径
+
+同一批，新 PR，不合并。定制 20 / 批发 100 / 礼盒 10 套 / 样品 1 件没改。锁定的首页定位段仍以 “100 pieces mixed per order. Quotes are EXW.” 结束。
+
+1. `sitemap.xml` 全部 lastmod 改为 2026-12-07（太平洋日期）。
+2. 首页 Production Timeline 的 Design Confirmation 和 Bulk Production 不再写 1–3 / 15–30 天，改为 Confirmed on the quote。Wholesale Buyers 卡去掉 dependable lead times，改为 timing confirmed on the quote。`index.html` 和 `home-image-20261118.js` 一起改。
+3. 全站 `quantity_band` 在 100–199 前增加 20–99。更高档保留。批发页的 100 件文案没删。
+4. `/custom-beaded-bag-charms-keychains/` 增加 Before you order / What to tell us：石序、长度、扣件、logo/tag、包装、款式混比。照片仍发 marketing@，没有文件上传。
+5. 批发 FAQ 标题改成买家搜索问法（gemstone bracelets wholesale、bulk mix styles、EXW shipping）。答案、页面 title 和 H1 没改。JSON-LD 与可见 FAQ 一致。
+6. 定制、批发、贴牌、OEM、D2C、how-it-works 各加一句 brief → sample → approve → produce，并互相链接。没有公开价格、固定交期或 factory direct。
+
+`python3 tools/jsy_site.py check` problems 0。
+
+---
+
 ## 2026-12-07 · D2C 标题和首页品牌卡改成 20 件首单
 
 同一 PR，未合并。`/d2c-brand-launch/` 的 title、og:title、twitter:title 从 “100-pc Mixed” 改为 “20-pc Mixed”。正文 “inside the 100-piece order” 改为 “inside the 20-piece order”。首页 Jewelry Brands 卡和 `site-home`、`home-image` 里的同一句改为 “20-piece mixed first orders for new brands”，避免脚本把 HTML 写回 100。锁定的首页定位段和批发 100 没改。
