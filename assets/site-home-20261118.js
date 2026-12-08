@@ -412,11 +412,12 @@ export function buyerPathsHTML() {
       <article class="jsy-buyer-card">
         <img src="/media/travel-group-gifts-concept.webp" alt="Natural stone bracelets prepared as travel and tour group gifts" width="640" height="400" loading="lazy" decoding="async">
         <h3>Custom for end clients</h3>
-        <p>Tour groups, company gifts and boutique exclusives — stones, tags, boxes and cards handled by one team.</p>
+        <p>Tour groups, company gifts and boutique exclusives — natural-stone beads, custom metal charms, logo tags, boxes and cards from one team.</p>
         <ul>
           <li><a href="/travel-group-gifts/">Travel &amp; tour group gifts</a></li>
           <li><a href="/corporate-gifts/">Corporate &amp; annual meeting gifts</a></li>
           <li><a href="/custom-gemstone-bracelet/">Boutique &amp; crystal-shop custom</a></li>
+          <li><a href="/oem-crystal-bracelet-manufacturer/">OEM bracelets and custom hardware</a></li>
           <li><a href="/custom-beaded-bag-charms-keychains/">Bag charms &amp; keychains</a></li>
         </ul>
         <div class="jsy-buyer-card-actions">
@@ -450,7 +451,7 @@ export function patchBuyerPathsCopy(doc) {
   const lead = doc.querySelector('.jsy-buyer-paths-lead');
   if (lead) lead.textContent = 'One partner for both paths: custom programs for end clients, and wholesale plus private label for distributors — beads, tags, boxes and cards from one team.';
   const cards = doc.querySelectorAll('.jsy-buyer-card > p');
-  if (cards[0]) cards[0].textContent = 'Tour groups, company gifts and boutique exclusives — stones, tags, boxes and cards handled by one team.';
+  if (cards[0]) cards[0].textContent = 'Tour groups, company gifts and boutique exclusives — natural-stone beads, custom metal charms, logo tags, boxes and cards from one team.';
   if (cards[1]) cards[1].textContent = 'Bulk natural-stone bracelets for wholesalers who resell to retailers, with private label packaging and tags from the same one-stop partner.';
 }
 
