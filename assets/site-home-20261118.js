@@ -110,12 +110,14 @@ function optionalFieldsHTML() {
 <option value="brand/private label">Brand / private label</option>
 <option value="other">Other</option>
 </select></label>
-<label>Quantity band (optional)<select name="quantity_band">
+<label>Quantity (optional)<select name="quantity_band">
 <option value="">Select…</option>
-<option value="20-99">20–99</option><option value="100-199">100–199</option>
-
-<option value="200-999">200–999</option>
-<option value="1000+">1000+</option>
+<option value="sample-1">Sample, from 1 piece</option>
+<option value="gift-boxes-10">Gift boxes, from 10 sets</option>
+<option value="custom-20-99">Custom, 20–99 pieces mixed</option>
+<option value="wholesale-100-199">Wholesale, 100–199 pieces mixed</option>
+<option value="wholesale-200-999">Wholesale, 200–999 pieces mixed</option>
+<option value="wholesale-1000+">Wholesale, 1000+ pieces mixed</option>
 </select></label>
 <label>Needed by (optional)<input type="date" name="needed_by"/></label>
 <label>Packaging needed (optional)<select name="packaging_needed">
@@ -194,7 +196,7 @@ export function upgradeInquiryForms(doc, win) {
       const btn = form.querySelector('button[type="submit"], button.jsy-primary');
       const sla = form.ownerDocument.createElement('p');
       sla.className = 'jsy-reply-sla';
-      sla.textContent = 'We reply as soon as possible';
+      sla.textContent = 'We reply within 24 business hours';
       if (btn && btn.parentNode) btn.insertAdjacentElement('afterend', sla);
       else form.appendChild(sla);
     }
@@ -204,7 +206,7 @@ export function upgradeInquiryForms(doc, win) {
       const old = section.querySelector('.jsy-catalog-near, .jsy-need-near');
       const p = old || form.ownerDocument.createElement('p');
       p.className = 'jsy-need-near';
-      p.textContent = 'Tell us your quantity, stones, packaging and timeline. We\'ll reply as soon as possible with suggestions and next steps.';
+      p.textContent = 'Tell us your quantity, stones, packaging and timeline. We reply within 24 business hours with suggestions and next steps.';
       if (!old) form.insertAdjacentElement('beforebegin', p);
     }
   }
@@ -249,7 +251,7 @@ export function rewriteCatalogAndPrices(doc) {
     if (!text) continue;
     let next = text
       .replace(/we'll email you our catalog and price ranges within 24 hours\.?/ig, '')
-      .replace(/Leave your email and a short note\. We'll email you our catalog and price ranges within 24 hours\. No PDF download on this page yet\./ig, 'Tell us your quantity, stones, packaging and timeline. We\'ll reply as soon as possible with suggestions and next steps.')
+      .replace(/Leave your email and a short note\. We'll email you our catalog and price ranges within 24 hours\. No PDF download on this page yet\./ig, 'Tell us your quantity, stones, packaging and timeline. We reply within 24 business hours with suggestions and next steps.')
       .replace(/Request our catalog & price ranges/ig, 'Tell us what you need')
       .replace(/Pick stones and styles from our catalog/ig, 'Pick stones and styles from our existing range')
       .replace(/\ba catalog style\b/ig, 'a standard style')
@@ -727,7 +729,7 @@ export function patchContactCopy(doc) {
   // Fix lead paragraph specifically
   const lead = root.querySelector('p.jsy-lead');
   if (lead) {
-    lead.textContent = 'Send our team a short brief in the form. This form does not upload files. Send reference photos to marketing@jsycrystal.com.';
+    lead.textContent = 'Send our team a short brief in the form.';
   }
   const photoLine = 'This form does not upload files. Send reference photos to marketing@jsycrystal.com.';
   for (const el of [...root.querySelectorAll('p, li')]) {
@@ -860,8 +862,9 @@ export function ensureQuickQuote(doc) {
 <input type="text" tabindex="-1" autocomplete="off" class="jsy-honeypot" aria-hidden="true" name="_honey">
 <label>Your email<input type="email" name="email" required maxlength="320" autocomplete="email" placeholder="you@yourcompany.com"></label>
 <label>What you need<textarea name="message" required maxlength="2000" rows="3" placeholder="Style or stones, shop type, ship-to country and date"></textarea></label>
-<label>Quantity or shop link<input name="quantity" maxlength="256" placeholder="200 pcs, or https://yourshop.com"></label>
-<label>Your brand website / current collection link (optional)<input name="target_market_reference_sites" maxlength="300" placeholder="https://yourbrand.com"></label>
+<label>Quantity (optional)<select name="quantity_band"><option value="">Select…</option><option value="sample-1">Sample, from 1 piece</option><option value="gift-boxes-10">Gift boxes, from 10 sets</option><option value="custom-20-99">Custom, 20–99 pieces mixed</option><option value="wholesale-100-199">Wholesale, 100–199 pieces mixed</option><option value="wholesale-200-999">Wholesale, 200–999 pieces mixed</option><option value="wholesale-1000+">Wholesale, 1000+ pieces mixed</option></select></label>
+<label>Website (optional)<input name="target_market_reference_sites" maxlength="300" placeholder="https://yourbrand.com"></label>
+<p class="jsy-photo-note">This form does not upload files. Send reference photos to marketing@jsycrystal.com.</p>
 <button class="jsy-primary" type="submit">Send quick quote</button>
 </form></div>`;
   }
