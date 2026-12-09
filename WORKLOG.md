@@ -6,6 +6,12 @@
 
 ---
 
+## 2026-12-09 · D2C 故事不再写 20 件起订
+
+Apple 说新品牌 / D2C 故事里不要出现 20 pieces。`/d2c-brand-launch/` 的 title、说明、H1、首屏、0 到 1、对照表、schema 和表单提示都改成 small-batch first order / start small, scale when it sells。首页 0 到 1 段、珠宝品牌卡片、`/about/` 和 `/how-it-works/` 里同一段也去掉 20 件。首页锁定的三档起订句、以及其他页的批发 100 / 定制 20 FAQ 未改。样品 1 件和礼盒 10 套仍留在正文里。`python3 tools/jsy_site.py check` problems 0。
+
+---
+
 ## 2026-12-09 · 新品牌从 0 到 1 的口径
 
 Apple 调整定位：陪海外新品牌从 0 做到第一批货，而不是先发通用目录。
