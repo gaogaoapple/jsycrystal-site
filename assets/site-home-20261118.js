@@ -844,6 +844,28 @@ export function removeCartUI(doc) {
   }
 }
 
+export function ensureBrandStart(doc) {
+  const path = doc.defaultView?.location?.pathname || '/';
+  if (path !== '/' && path !== '') return;
+  const root = doc.getElementById('root') || doc.body;
+  const hero = root.querySelector('section.relative, section[class*="min-h"]');
+  if (!hero) return;
+  let block = doc.getElementById('jsy-brand-start');
+  if (!block) {
+    block = doc.createElement('section');
+    block.id = 'jsy-brand-start';
+    block.style.cssText = 'padding:56px 20px;background:#fafaf9;color:#1c1917';
+    block.innerHTML = `<div style="max-width:760px;margin:0 auto">
+<p style="font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:#92600a;margin:0 0 10px">From 0 to 1</p>
+<h2 style="font-family:'Cormorant Garamond',serif;font-weight:500;font-size:2rem;margin:0 0 12px">A starter collection for a new brand</h2>
+<p style="margin:0 0 12px;line-height:1.55">We work with emerging overseas brands that want private label gemstone bracelets, a custom logo bracelet tag, and a branded jewelry gift box in one small launch. Black onyx, tiger eye and other natural stones. Our production team in Ketang samples the piece, then you scale the reorder.</p>
+<p style="margin:0 0 16px;line-height:1.55">We do not send a generic catalog. Tell us the brand and the market, and we suggest a starter mix, packaging and a practical quote. Custom orders start at 20 pieces mixed. Samples start at 1 piece.</p>
+<p style="display:flex;flex-wrap:wrap;gap:16px;margin:0"><a href="/d2c-brand-launch/" style="color:#92600a">See how a 20-piece first order works</a><a href="/inquiry/" style="color:#92600a">Tell us about your brand and market</a></p>
+</div>`;
+  }
+  if (hero.nextElementSibling !== block) hero.insertAdjacentElement('afterend', block);
+}
+
 export function ensureQuickQuote(doc) {
   const path = doc.defaultView?.location?.pathname || '/';
   if (path !== '/' && path !== '') return;
@@ -859,8 +881,8 @@ export function ensureQuickQuote(doc) {
     block.style.cssText = 'padding:28px 20px 36px;background:#f7f5f2';
     block.innerHTML = `<div style="max-width:720px;margin:0 auto;background:#fff;border:1px solid #e7e5e4;border-radius:16px;padding:22px 22px 18px">
 <p class="jsx-eyebrow">Quick quote</p>
-<h2 style="font-family:'Cormorant Garamond',serif;font-weight:500;font-size:1.8rem;margin:0 0 8px">Tell us what you need</h2>
-<p class="jsy-quote-note">To quote quickly, tell us: shop type and website, style or stones, quantity, ship-to country and date.</p>
+<h2 style="font-family:'Cormorant Garamond',serif;font-weight:500;font-size:1.8rem;margin:0 0 8px">Tell us about your brand and market</h2>
+<p class="jsy-quote-note">We will suggest a starter collection, packaging and a practical quote. Include the market, stones, quantity and ship-to country.</p>
 <form class="jsy-form" data-jsy-quick="1" action="https://formsubmit.co/84de44e7c16b22f5baa08c38d60c1461" method="POST">
 <input type="hidden" name="_subject" value="Website inquiry – Home quick quote">
 <input type="hidden" name="_template" value="table">
@@ -869,7 +891,7 @@ export function ensureQuickQuote(doc) {
 <input type="hidden" name="source" value="home-quick-quote">
 <input type="text" tabindex="-1" autocomplete="off" class="jsy-honeypot" aria-hidden="true" name="_honey">
 <label>Your email<input type="email" name="email" required maxlength="320" autocomplete="email" placeholder="you@yourcompany.com"></label>
-<label>What you need<textarea name="message" required maxlength="2000" rows="3" placeholder="Style or stones, shop type, ship-to country and date"></textarea></label>
+<label>What you need<textarea name="message" required maxlength="2000" rows="3" placeholder="Brand, market, stones, packaging, quantity"></textarea></label>
 <label>Quantity (optional)<select name="quantity_band"><option value="">Select…</option><option value="sample-1">Sample, from 1 piece</option><option value="gift-boxes-10">Gift boxes, from 10 sets</option><option value="custom-20-99">Custom, 20–99 pieces mixed</option><option value="wholesale-100-199">Wholesale, 100–199 pieces mixed</option><option value="wholesale-200-999">Wholesale, 200–999 pieces mixed</option><option value="wholesale-1000+">Wholesale, 1000+ pieces mixed</option></select></label>
 <label>Website (optional)<input name="target_market_reference_sites" maxlength="300" placeholder="https://yourbrand.com"></label>
 <p class="jsy-photo-note">This form does not upload files. Send reference photos to marketing@jsycrystal.com.</p>
@@ -919,6 +941,7 @@ export function startPublication(win, doc, loadLegacy) {
         removeCartUI(doc);
         ensureWhoWeWork(doc);
         ensureD2CBrandCard(doc);
+        ensureBrandStart(doc);
         ensureQuickQuote(doc);
         ensureCollectionFit(doc);
       }
@@ -994,6 +1017,7 @@ export function startPublication(win, doc, loadLegacy) {
         ensureTigerEyeHomeLink(doc);
         ensureWhoWeWork(doc);
         ensureD2CBrandCard(doc);
+        ensureBrandStart(doc);
         ensureQuickQuote(doc);
         ensureCollectionFit(doc);
       }
