@@ -505,9 +505,9 @@ export function ensureD2CBrandCard(doc) {
     const box = h3.parentElement;
     if (!box) continue;
     const p = [...box.querySelectorAll('p')].find(el => /brand/i.test(el.textContent || ''));
-    if (p && !/20-piece mixed first orders for new brands/.test(p.textContent || '')) {
-      const text = (p.textContent || '').replace(/\s+/g, ' ').trim().replace(/\.\s*$/, '');
-      p.textContent = text + '. 20-piece mixed first orders for new brands.';
+    if (p && !/small-batch first orders for new brands/.test(p.textContent || '')) {
+      const text = (p.textContent || '').replace(/\s+/g, ' ').trim().replace(/\.?\s*20-piece mixed first orders for new brands\.?/, '').replace(/\.\s*$/, '');
+      p.textContent = text + '. Small-batch first orders for new brands.';
     }
     const linked = box.closest('a[href="/d2c-brand-launch/"]') || box.querySelector('a[href="/d2c-brand-launch/"]');
     if (!linked && box.parentNode) {
@@ -859,8 +859,8 @@ export function ensureBrandStart(doc) {
 <p style="font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:#92600a;margin:0 0 10px">From 0 to 1</p>
 <h2 style="font-family:'Cormorant Garamond',serif;font-weight:500;font-size:2rem;margin:0 0 12px">A starter collection for a new brand</h2>
 <p style="margin:0 0 12px;line-height:1.55">We work with emerging overseas brands that want private label gemstone bracelets, a custom logo bracelet tag, and a branded jewelry gift box in one small launch. Black onyx, tiger eye and other natural stones. Our production team in Ketang samples the piece, then you scale the reorder.</p>
-<p style="margin:0 0 16px;line-height:1.55">We do not send a generic catalog. Tell us the brand and the market, and we suggest a starter mix, packaging and a practical quote. Custom orders start at 20 pieces mixed. Samples start at 1 piece.</p>
-<p style="display:flex;flex-wrap:wrap;gap:16px;margin:0"><a href="/d2c-brand-launch/" style="color:#92600a">See how a 20-piece first order works</a><a href="/inquiry/" style="color:#92600a">Tell us about your brand and market</a></p>
+<p style="margin:0 0 16px;line-height:1.55">We do not send a generic catalog. Tell us the brand and the market, and we suggest a starter mix, packaging and a practical quote. Small-batch first orders for new brands. Start small, and scale when it sells. Samples start at 1 piece.</p>
+<p style="display:flex;flex-wrap:wrap;gap:16px;margin:0"><a href="/d2c-brand-launch/" style="color:#92600a">See how a small-batch first order works</a><a href="/inquiry/" style="color:#92600a">Tell us about your brand and market</a></p>
 </div>`;
   }
   if (hero.nextElementSibling !== block) hero.insertAdjacentElement('afterend', block);
