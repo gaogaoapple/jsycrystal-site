@@ -6,6 +6,19 @@
 
 ---
 
+## 2026-12-09 · 新品牌从 0 到 1 的口径
+
+Apple 调整定位：陪海外新品牌从 0 做到第一批货，而不是先发通用目录。
+
+1. `/d2c-brand-launch/` 加了四步（规划、样品、包装、放量）和「不是通用目录」一段。title 和 H1 未改。
+2. 首页 hero 下面加了同一段说明。锁定的首屏 H1 和 “100 pieces mixed per order. Quotes are EXW.” 未改。React 会在首屏后重新插入这段，避免被覆盖。
+3. `/how-it-works/`、`/about/`、`/inquiry/` 只改正文和询盘引导。这几页在 Search Console 里已有展示，title 和 H1 未动。
+4. 全站可见文案去掉 stainless steel。金属配件仍不写防水、不褪色。天然石仍不防水。
+
+起订未改：定制 20 件可混、批发 100 件可混、礼盒 10 套、样品 1 件。没有公开价格，没有 DDP。`python3 tools/jsy_site.py check` problems 0。
+
+---
+
 ## 2026-12-08 · 页脚法律名、隐私页和询盘前订单条款
 
 1. 页脚法律名统一成英文在前：Shanwei Jingshenyuan Jewelry Co., Ltd.，中文「汕尾市晶燊缘珠宝有限公司」只跟在旁边一次。页脚里的地点写成 Ketang, Shanwei。首页页脚和 React 页脚同一句。

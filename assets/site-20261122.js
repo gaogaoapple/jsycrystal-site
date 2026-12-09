@@ -265,7 +265,9 @@ export function upgradeInquiryForms(doc, win) {
       const p = old || form.ownerDocument.createElement('p');
       p.className = 'jsy-need-near';
       let helper = 'Tell us your quantity, stones, packaging and timeline. We reply within 24 business hours with suggestions and next steps.';
-      if (/\/custom-gemstone-bracelet\/?/.test(path)) {
+      if (/\/inquiry\/?/.test(path)) {
+        helper = 'Tell us about your brand and market. We will suggest a starter collection, packaging and a practical quote.';
+      } else if (/\/custom-gemstone-bracelet\/?/.test(path)) {
         helper = 'Start with your shop type, the style you want, and your estimated quantity. Add stones, tags or packaging if you already know them.';
       }
       p.textContent = helper;
@@ -641,7 +643,9 @@ export function patchContactCopy(doc) {
   // Fix lead paragraph specifically
   const lead = root.querySelector('p.jsy-lead');
   if (lead) {
-    lead.textContent = 'Send our team a short brief in the form.';
+    lead.textContent = /\/inquiry\/?/.test(path)
+      ? 'Tell us about your brand and market. We will suggest a starter collection, packaging and a practical quote. We reply within 24 business hours.'
+      : 'Send our team a short brief in the form.';
   }
   const photoLine = 'This form does not upload files. Send reference photos to marketing@jsycrystal.com.';
   for (const el of [...root.querySelectorAll('p, li')]) {
