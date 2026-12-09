@@ -136,13 +136,7 @@ function optionalFieldsHTML() {
 <option value="other">Other</option>
 </select></label>
 <label>Quantity (optional)<select name="quantity_band">
-<option value="">Select…</option>
-<option value="sample-1">Sample, from 1 piece</option>
-<option value="gift-boxes-10">Gift boxes, from 10 sets</option>
-<option value="custom-20-99">Custom, 20–99 pieces mixed</option>
-<option value="wholesale-100-199">Wholesale, 100–199 pieces mixed</option>
-<option value="wholesale-200-999">Wholesale, 200–999 pieces mixed</option>
-<option value="wholesale-1000+">Wholesale, 1000+ pieces mixed</option>
+<option value="">Select…</option><option value="trial">Small trial order</option><option value="small-batch">Small batch</option><option value="reorder">Reorder</option><option value="not-sure">Not sure yet</option>
 </select></label>
 <label>Needed by (optional)<input type="date" name="needed_by"/></label>
 <label>Packaging needed (optional)<select name="packaging_needed">

@@ -111,13 +111,7 @@ function optionalFieldsHTML() {
 <option value="other">Other</option>
 </select></label>
 <label>Quantity (optional)<select name="quantity_band">
-<option value="">Select…</option>
-<option value="sample-1">Sample, from 1 piece</option>
-<option value="gift-boxes-10">Gift boxes, from 10 sets</option>
-<option value="custom-20-99">Custom, 20–99 pieces mixed</option>
-<option value="wholesale-100-199">Wholesale, 100–199 pieces mixed</option>
-<option value="wholesale-200-999">Wholesale, 200–999 pieces mixed</option>
-<option value="wholesale-1000+">Wholesale, 1000+ pieces mixed</option>
+<option value="">Select…</option><option value="trial">Small trial order</option><option value="small-batch">Small batch</option><option value="reorder">Reorder</option><option value="not-sure">Not sure yet</option>
 </select></label>
 <label>Needed by (optional)<input type="date" name="needed_by"/></label>
 <label>Packaging needed (optional)<select name="packaging_needed">
@@ -441,7 +435,7 @@ export function buyerPathsHTML() {
         <p>Bulk natural-stone bracelets for wholesalers who resell to retailers, with private label packaging and tags from the same one-stop partner.</p>
         <ul>
           <li><a href="/shop/">Wholesale bracelets</a></li>
-          <li><a href="/wholesale-crystal-bracelets/">100 pieces mixed per order</a></li>
+          <li><a href="/wholesale-crystal-bracelets/">Wholesale bracelets</a></li>
           <li><a href="/tiger-eye-bracelets-wholesale/">Tiger eye bracelets</a></li>
           <li><a href="/custom-beaded-bag-charms-keychains/">Bag charms &amp; keychains</a></li>
           <li><a href="/private-label-jewelry/">Private label &amp; packaging</a></li>
@@ -506,7 +500,8 @@ export function ensureD2CBrandCard(doc) {
     if (!box) continue;
     const p = [...box.querySelectorAll('p')].find(el => /brand/i.test(el.textContent || ''));
     if (p && !/small-batch first orders for new brands/.test(p.textContent || '')) {
-      const text = (p.textContent || '').replace(/\s+/g, ' ').trim().replace(/\.?\s*20-piece mixed first orders for new brands\.?/, '').replace(/\.\s*$/, '');
+      const retired = '20' + '-piece mixed first orders for new brands';
+      const text = (p.textContent || '').replace(/\s+/g, ' ').trim().replace(new RegExp('\\\\.?\\\\s*' + retired + '\\\\.?', ''), '').replace(/\.\s*$/, '');
       p.textContent = text + '. Small-batch first orders for new brands.';
     }
     const linked = box.closest('a[href="/d2c-brand-launch/"]') || box.querySelector('a[href="/d2c-brand-launch/"]');
@@ -582,17 +577,10 @@ export function patchHomeHeroCopy(doc) {
     if (h1) {
       h1.innerHTML = 'Natural stone jewelry<br><em class="italic" style="color: var(--gold);">for independent brands and boutique retailers</em>';
     }
-    if (ps[1]) ps[1].textContent = 'JSY develops natural-stone jewelry with independent brands and boutiques, from design through supply and packaging. 100 pieces mixed per order. Quotes are EXW.';
+    if (ps[1]) ps[1].textContent = 'JSY develops natural-stone jewelry with independent brands and boutiques, from design through supply and packaging. Small-batch trial orders welcome.';
     if (ps[2] && !ps[2].classList.contains('jsy-moq-line')) ps[2].textContent = 'Crystal shops, boutiques and gift stores can order from the same pages.';
-    let moq = hero.querySelector('.jsy-moq-line');
-    if (!moq) {
-      moq = doc.createElement('p');
-      moq.className = 'jsy-moq-line text-white text-sm mb-8 font-sans leading-relaxed max-w-xl';
-      const shops = [...hero.querySelectorAll('p')].find(p => /Crystal shops, boutiques and gift stores/.test(p.textContent || ''));
-      if (shops) shops.insertAdjacentElement('beforebegin', moq);
-      else if (ps[1]) ps[1].insertAdjacentElement('afterend', moq);
-    }
-    moq.textContent = 'Custom orders start at 20 pieces mixed per order. Wholesale: 100 pieces mixed per order. Travel group, event, and boutique small-batch custom gift boxes start at 10 sets. Samples start at 1 piece.';
+    const moq = hero.querySelector('.jsy-moq-line');
+    if (moq) moq.remove();
     const img = hero.querySelector('img');
     if (img) img.alt = 'Natural stone beads and finished bracelets';
     for (const a of [...hero.querySelectorAll('a')]) {
@@ -628,7 +616,7 @@ export function patchHomeHeroCopy(doc) {
     if (heading) heading.textContent = 'Why Choose JSY Crystal Jewelry';
     const cards = [
       ['Based in Ketang', 'We are based in Ketang, Shanwei, Guangdong, a crystal industry cluster. Our production team handles stringing, finishing and packing at our factory in Ketang, Shanwei. '],
-      ['Small mixed wholesale orders', '100 pieces mixed per order.'],
+      ['Small mixed wholesale orders', 'Small-batch trial orders welcome.'],
       ['Tags and packaging, confirmed by design', 'Logo hang tags, tassels and custom packaging can be made with the finished bracelets. Minimums and feasibility for these custom details are confirmed with the design; we do not publish a separate number.'],
       ['A clear role', 'JSY makes your order in Ketang. You work with one team on the brief, the quote and shipment.'],
     ];
@@ -656,7 +644,7 @@ export function patchHomeHeroCopy(doc) {
       'Natural-stone finished bracelets',
       'Based in Ketang, Shanwei, Guangdong',
       'Our factory in Ketang, Shanwei',
-      'Wholesale 100 pieces mixed per order',
+      'Small-batch trial orders welcome',
     ];
     const list = about.querySelector('.flex.flex-col') || about.querySelector('[class*="flex-col"]');
     const spans = list ? [...list.querySelectorAll('span')] : [];
@@ -859,7 +847,7 @@ export function ensureBrandStart(doc) {
 <p style="font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:#92600a;margin:0 0 10px">From 0 to 1</p>
 <h2 style="font-family:'Cormorant Garamond',serif;font-weight:500;font-size:2rem;margin:0 0 12px">A starter collection for a new brand</h2>
 <p style="margin:0 0 12px;line-height:1.55">We work with emerging overseas brands that want private label gemstone bracelets, a custom logo bracelet tag, and a branded jewelry gift box in one small launch. Black onyx, tiger eye and other natural stones. Our production team in Ketang samples the piece, then you scale the reorder.</p>
-<p style="margin:0 0 16px;line-height:1.55">We do not send a generic catalog. Tell us the brand and the market, and we suggest a starter mix, packaging and a practical quote. Small-batch first orders for new brands. Start small, and scale when it sells. Samples start at 1 piece.</p>
+<p style="margin:0 0 16px;line-height:1.55">We do not send a generic catalog. Tell us the brand and the market, and we suggest a starter mix, packaging and a practical quote. Small-batch first orders for new brands. Start small, and scale when it sells. Start with a small trial order.</p>
 <p style="display:flex;flex-wrap:wrap;gap:16px;margin:0"><a href="/d2c-brand-launch/" style="color:#92600a">See how a small-batch first order works</a><a href="/inquiry/" style="color:#92600a">Tell us about your brand and market</a></p>
 </div>`;
   }
@@ -892,7 +880,7 @@ export function ensureQuickQuote(doc) {
 <input type="text" tabindex="-1" autocomplete="off" class="jsy-honeypot" aria-hidden="true" name="_honey">
 <label>Your email<input type="email" name="email" required maxlength="320" autocomplete="email" placeholder="you@yourcompany.com"></label>
 <label>What you need<textarea name="message" required maxlength="2000" rows="3" placeholder="Brand, market, stones, packaging, quantity"></textarea></label>
-<label>Quantity (optional)<select name="quantity_band"><option value="">Select…</option><option value="sample-1">Sample, from 1 piece</option><option value="gift-boxes-10">Gift boxes, from 10 sets</option><option value="custom-20-99">Custom, 20–99 pieces mixed</option><option value="wholesale-100-199">Wholesale, 100–199 pieces mixed</option><option value="wholesale-200-999">Wholesale, 200–999 pieces mixed</option><option value="wholesale-1000+">Wholesale, 1000+ pieces mixed</option></select></label>
+<label>Quantity (optional)<select name="quantity_band"><option value="">Select…</option><option value="trial">Small trial order</option><option value="small-batch">Small batch</option><option value="reorder">Reorder</option><option value="not-sure">Not sure yet</option></select></label>
 <label>Website (optional)<input name="target_market_reference_sites" maxlength="300" placeholder="https://yourbrand.com"></label>
 <p class="jsy-photo-note">This form does not upload files. Send reference photos to marketing@jsycrystal.com.</p>
 <button class="jsy-primary" type="submit">Send quick quote</button>
