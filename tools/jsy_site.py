@@ -238,14 +238,24 @@ def ensure_static_shell_css(s):
     return s[:head] + SHELL_CSS_LINK + "\n" + s[head:]
 
 
+# These static pages used the crawler text header. They now use the styled shell.
+# rawshell() must not put the plain nav back on them.
+STYLED_SHELL_PAGES = {"/inquiry/", "/contact/", "/projects/"}
+
+
 def shell():
     for p in pages():
         s = p.read_text(encoding="utf-8")
-        if not is_static(s) or 'http-equiv="refresh"' in s or '<!--jsy:rawnav-->' in s:
+        cur = url_of(p)
+        if not is_static(s) or 'http-equiv="refresh"' in s:
+            continue
+        if '<!--jsy:rawnav-->' in s and cur not in STYLED_SHELL_PAGES:
             continue
         o = s
-        s = ensure_static_shell_css(s)
-        cur = url_of(p)
+        if cur in STYLED_SHELL_PAGES and "<!--jsy:rawnav-->" in s:
+            s = re.sub(r"<!--jsy:rawnav-->.*?<!--/jsy:rawnav-->", lambda m: header(cur, logo_top='data-jsy-logo="top"' in s), s, count=1, flags=re.S)
+        if cur in STYLED_SHELL_PAGES and "<!--jsy:rawfooter-->" in s:
+            s = re.sub(r"<!--jsy:rawfooter-->.*?<!--/jsy:rawfooter-->", lambda m: footer(), s, count=1, flags=re.S)
         hdr = header(cur, logo_top='data-jsy-logo="top"' in s)
         if "<!--jsy:header-->" in s:
             s = re.sub(r"<!--jsy:header-->.*?<!--/jsy:header-->", lambda m: hdr, s, flags=re.S)
@@ -253,6 +263,7 @@ def shell():
             s, n = re.subn(r'<header class="jsy-shell"[^>]*>.*?</header>', lambda m: hdr, s, count=1, flags=re.S)
             if not n:
                 s = s.replace('<div id="root">', '<div id="root">' + hdr, 1)
+        s = ensure_static_shell_css(s)
         ftr = footer()
         if "<!--jsy:footer-->" in s:
             s = re.sub(r"<!--jsy:footer-->.*?<!--/jsy:footer-->", lambda m: ftr, s, flags=re.S)
@@ -266,7 +277,20 @@ def shell():
 
 # ---------------------------------------------------------------- raw nav for React pages
 def raw_nav():
-    links = " · ".join(f'<a href="{h}">{t}</a>' for h, t in [("/", "JSY Crystal Jewelry")] + NAV + [("/inquiry/", "Get a Quote")])
+    """Plain crawler nav. Every item is separated, including Products and Wholesale.
+
+    Inquiry, contact, and projects no longer use this header. shell() writes
+    the styled header there, and rawshell() skips those paths.
+    """
+    items = [("/", "JSY Crystal Jewelry"), *NAV, ("/inquiry/", "Get a Quote")]
+    parts = []
+    for i, (h, t) in enumerate(items):
+        if i:
+            parts.append(" · ")
+        parts.append(f'<a href="{h}">{t}</a>')
+    links = "".join(parts)
+    if "Products</a><a" in links:
+        raise RuntimeError("raw nav is missing the separator before Wholesale")
     return f'<!--jsy:rawnav--><header class="jsy-shell" style="padding-top:24px">{links}</header><!--/jsy:rawnav-->'
 
 
@@ -276,7 +300,8 @@ def raw_footer():
             f'Email <a href="mailto:{EMAIL}">{EMAIL}</a> · '
             '<a href="/inquiry/#inquiry-form">Send an inquiry</a></p>'
             f'{official_contact_html()}'
-            '<p><a href="/wholesale-crystal-bracelets/">Wholesale / B2B</a> · '
+            '<p><a href="/shop/">Products</a> · '
+            '<a href="/wholesale-crystal-bracelets/">Wholesale / B2B</a> · '
             '<a href="/custom-gemstone-bracelet/">Custom &amp; OEM</a> · '
             '<a href="/about/">About</a> · '
             '<a href="/ketang/">Ketang</a> · '
@@ -292,7 +317,7 @@ def rawshell():
     Keep a full nav + contact footer in it for crawlers and no-JS visitors."""
     for p in pages():
         s = p.read_text(encoding="utf-8")
-        if p.name == "404.html" or url_of(p) == "/" or 'http-equiv="refresh"' in s:
+        if p.name == "404.html" or url_of(p) == "/" or url_of(p) in STYLED_SHELL_PAGES or 'http-equiv="refresh"' in s:
             continue
         # Static pages with a generated shell footer are handled by shell().
         # A few static product pages still use the raw footer, and need the same contacts.

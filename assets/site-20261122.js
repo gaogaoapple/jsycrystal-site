@@ -155,16 +155,12 @@ function ensureD2CInquiryFields(form, precheck) {
     label.className = 'jsy-d2c-check';
     label.style.cssText = 'display:flex;align-items:flex-start;gap:8px;font-weight:600';
     label.innerHTML = '<input type="checkbox" name="d2c_brand" value="yes" style="margin-top:4px"> I am launching a new e-commerce / D2C brand';
-    const btn = form.querySelector('button[type="submit"], button.jsy-primary');
-    if (btn) btn.insertAdjacentElement('beforebegin', label);
-    else form.appendChild(label);
+    insertOptional(form, label);
   }
   if (!form.querySelector('[name="target_market_reference_sites"]')) {
     const label = doc.createElement('label');
     label.innerHTML = 'Website (optional)<input name="target_market_reference_sites" maxlength="300" placeholder="https://yourbrand.com">';
-    const btn = form.querySelector('button[type="submit"], button.jsy-primary');
-    if (btn) btn.insertAdjacentElement('beforebegin', label);
-    else form.appendChild(label);
+    insertOptional(form, label);
   }
   if (precheck) {
     const box = form.querySelector('[name="d2c_brand"]');
@@ -181,6 +177,29 @@ function hostIsGrid(el) {
     return !!(view && view.getComputedStyle(el).display === 'grid');
   } catch (e) {
     return false;
+  }
+}
+
+function insertOptional(form, el) {
+  const details = form.querySelector('details.jsy-optional-details');
+  if (details) {
+    details.appendChild(el);
+    return;
+  }
+  const btn = form.querySelector('button[type="submit"], button.jsy-primary');
+  if (btn) btn.insertAdjacentElement('beforebegin', el);
+  else form.appendChild(el);
+}
+
+function keepOptionalInsideDetails(form) {
+  const details = form.querySelector('details.jsy-optional-details');
+  if (!details) return;
+  const names = ['buyer_type', 'quantity_band', 'needed_by', 'packaging_needed', 'where_sell', 'd2c_brand', 'target_market_reference_sites'];
+  for (const name of names) {
+    const field = form.querySelector(`[name="${name}"]`);
+    if (!field || details.contains(field)) continue;
+    const block = field.closest('[data-jsy-qualify], label') || field;
+    if (!details.contains(block)) details.appendChild(block);
   }
 }
 
@@ -260,9 +279,7 @@ export function upgradeInquiryForms(doc, win) {
       const wrap = form.ownerDocument.createElement('div');
       wrap.innerHTML = optionalFieldsHTML();
       const block = wrap.firstElementChild;
-      const btn = form.querySelector('button[type="submit"], button.jsy-primary');
-      if (btn) form.insertBefore(block, btn);
-      else form.appendChild(block);
+      insertOptional(form, block);
     }
     // Preselect buyer type from intent
     const buyer = form.querySelector('select[name="buyer_type"]');
@@ -286,9 +303,7 @@ export function upgradeInquiryForms(doc, win) {
     if (!form.querySelector('select[name="where_sell"]')) {
       const sell = form.ownerDocument.createElement('label');
       sell.innerHTML = 'Where do you sell? (optional)<select name="where_sell"><option value="">Select…</option><option value="store">Store</option><option value="online">Online</option><option value="both">Both</option></select>';
-      const btn = form.querySelector('button[type="submit"], button.jsy-primary');
-      if (btn) btn.insertAdjacentElement('beforebegin', sell);
-      else form.appendChild(sell);
+      insertOptional(form, sell);
     }
     const scope = form.closest('section') || form.parentElement;
     const skipGridNotes = gridHasCopyColumn(form);
@@ -309,7 +324,7 @@ export function upgradeInquiryForms(doc, win) {
       else form.appendChild(sla);
     }
     // Supporting line near form (needs-based; never promise a catalog or price list)
-    if (!form.dataset.jsyQuick && !skipGridNotes && !/\/inquiry\/?/.test(path) && !(scope && scope.querySelector('.jsy-need-near, .jsy-catalog-near'))) {
+    if (!form.dataset.jsyQuick && !skipGridNotes && !/\/(?:inquiry|contact)\/?/.test(path) && !(scope && scope.querySelector('.jsy-need-near, .jsy-catalog-near'))) {
       const p = form.ownerDocument.createElement('p');
       p.className = 'jsy-need-near';
       p.textContent = /\/custom-gemstone-bracelet\/?/.test(path)
@@ -320,6 +335,7 @@ export function upgradeInquiryForms(doc, win) {
     }
     for (const extra of [...form.querySelectorAll('input[name="quantity"]')]) extra.closest('label')?.remove();
     if (!form.dataset.jsyQuick) settleUploadNotice(form, path);
+    keepOptionalInsideDetails(form);
     tuckGridSupport(form);
     const product = productNameFor(doc, path);
     if (product) rememberProduct(form, product, false);
