@@ -6,6 +6,20 @@
 
 ---
 
+## 2026-12-10 · 询盘页换成正式页头，空卡片收成一行
+
+从已合并的 main 另开分支，没有合并。
+
+1. `/inquiry/`、`/contact/`、`/projects/` 的纯文字页头改成和商店一样的 logo 导航。Products 和 Wholesale 不再粘在一起。页脚改成商店同款，邮箱、WhatsApp、Instagram、Facebook、LinkedIn 都在。这三页补上 static-shell 样式，原来的 publication 样式还在。`raw_nav()` 每个链接之间都有分隔，而且 `rawshell` 不会再把纯文字导航写回这三页。title 和 H1 未改。
+2. 商店里雪幽灵、草莓晶、超七移出图片网格，改成网格下面一行：Also available: Snow Phantom Quartz, Strawberry Quartz, Super Seven。没有借用别的石头的图，也没有写缺图。
+3. D2C 石头区只留有图的卡片，黑玛瑙概念图还在并标明 concept。青金、东陵玉、彩虹黑曜和七色混搭收成图片下面的一行，去掉重复的 Ask if you want a current photo。H1 未改。
+4. 询盘和联系页的可选下拉（买家类型、数量、日期、包装、销售渠道、D2C 勾选、网站）放进原来的折叠区。第一眼只剩邮箱、短留言和发送。脚本如果补字段，也放进折叠区，不拿出来、不重复。
+5. 联系页表单前三句说明收成一句：Just your email and a few words. Send reference photos to marketing@jsycrystal.com。H1 未改。
+
+`python3 tools/jsy_site.py check` problems 0。
+
+---
+
 ## 2026-12-10 · 商店卡片和页脚不再显得没做完
 
 同一分支补了四处，没有合并。
