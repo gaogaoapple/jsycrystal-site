@@ -411,7 +411,7 @@ function injectHideStyle(doc) {
   if (doc.getElementById('jsy-no-whatsapp-css')) return;
   const style = doc.createElement('style');
   style.id = 'jsy-no-whatsapp-css';
-  style.textContent = '.jsy-whatsapp,.jsx-btn-wa,.jsy-phone,a[href*="wa.me"]:not([href*="8613688980405"]){display:none!important}.jsy-official-contact{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}.jsy-official-contact a,a[href*="8613688980405"]{display:inline-flex!important;align-items:center;gap:8px;color:inherit;text-decoration:none}.jsy-official-contact svg{width:16px;height:16px;flex:0 0 auto}.jsy-contact-dock{position:fixed;right:16px;bottom:16px;z-index:60;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}body{padding-bottom:92px}@media(max-width:700px){.jsy-contact-dock{left:8px;right:8px;bottom:8px;justify-content:center}body{padding-bottom:78px}}.jsy-contact-dock .jsy-dock-email,.jsy-contact-dock .jsy-dock-secondary{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;text-decoration:none;font-size:.88rem;box-shadow:0 8px 24px #0003}.jsy-contact-dock .jsy-dock-email{background:#292524;color:#fff}.jsy-contact-dock .jsy-dock-secondary{background:#fff;color:#1c1917;border:1px solid #e7e5e4}.jsy-honeypot{position:absolute;left:-9999px;height:0;width:0;opacity:0;}.jsy-qualify{display:grid;gap:10px;margin:12px 0;}.jsy-qualify label{display:flex;flex-direction:column;gap:4px;font-size:.9rem;}.jsy-qualify select,.jsy-qualify input[type=date]{padding:8px 10px;border:1px solid #e7e5e4;border-radius:6px;font:inherit;}.jsy-reply-sla{margin:8px 0 0;font-size:.9rem;color:#44403c;font-weight:600;}.jsy-need-near,.jsy-catalog-near{margin:0 0 12px;font-size:.92rem;}.jsy-need-near a,.jsy-catalog-near a{font-weight:600;}.jsx-cta-need,.jsx-cta-catalog{background:#fff!important;color:#1c1917!important;border:1px solid #d6d3d1;}.jsx-cta-need:hover,.jsx-cta-catalog:hover{background:#f5f5f4!important;}@media (max-width:980px){.jsx-hd .jsx-cta-need,.jsx-hd .jsx-cta-catalog{display:none}}';
+  style.textContent = '.jsy-whatsapp,.jsx-btn-wa,.jsy-phone,a[href*="wa.me"]:not([href*="8613688980405"]){display:none!important}.jsy-official-contact{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}.jsy-official-contact a,a[href*="8613688980405"]{display:inline-flex!important;align-items:center;gap:8px;color:inherit;text-decoration:none}.jsy-official-contact svg{width:16px;height:16px;flex:0 0 auto}.jsy-contact-dock{position:fixed;right:12px;bottom:12px;z-index:60;display:flex;gap:8px;flex-wrap:nowrap;justify-content:flex-end;max-width:min(240px,calc(100vw - 24px));transition:opacity .18s ease,visibility .18s ease}.jsy-contact-dock.is-parked{opacity:0;visibility:hidden;pointer-events:none}body{padding-bottom:96px}#inquiry-form,form.jsy-form,button.jsy-primary{scroll-margin-bottom:96px}.jsy-contact-dock .jsy-dock-email,.jsy-contact-dock .jsy-dock-secondary{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;text-decoration:none;font-size:.82rem;box-shadow:0 8px 24px #0003;line-height:1.2}.jsy-contact-dock .jsy-dock-email{background:#292524;color:#fff}.jsy-contact-dock .jsy-dock-secondary{background:#fff;color:#1c1917;border:1px solid #e7e5e4}@media(max-width:700px){.jsy-contact-dock{right:8px;bottom:8px;left:auto;max-width:min(210px,calc(100vw - 16px))}body{padding-bottom:84px}}.jsy-honeypot{position:absolute;left:-9999px;height:0;width:0;opacity:0;}.jsy-qualify{display:grid;gap:10px;margin:12px 0;}.jsy-qualify label{display:flex;flex-direction:column;gap:4px;font-size:.9rem;}.jsy-qualify select,.jsy-qualify input[type=date]{padding:8px 10px;border:1px solid #e7e5e4;border-radius:6px;font:inherit;}.jsy-reply-sla{margin:8px 0 0;font-size:.9rem;color:#44403c;font-weight:600;}.jsy-need-near,.jsy-catalog-near{margin:0 0 12px;font-size:.92rem;}.jsy-need-near a,.jsy-catalog-near a{font-weight:600;}.jsx-cta-need,.jsx-cta-catalog{background:#fff!important;color:#1c1917!important;border:1px solid #d6d3d1;}.jsx-cta-need:hover,.jsx-cta-catalog:hover{background:#f5f5f4!important;}@media (max-width:980px){.jsx-hd .jsx-cta-need,.jsx-hd .jsx-cta-catalog{display:none}}';
   doc.head.appendChild(style);
 }
 
@@ -586,7 +586,21 @@ export function ensureBuyerPaths(doc) {
   else root.insertAdjacentElement('afterbegin', section);
 }
 
+function rebalanceHomeEntry(doc) {
+  if (!doc.getElementById('jsy-entry-css')) {
+    const style = doc.createElement('style');
+    style.id = 'jsy-entry-css';
+    style.textContent = '.jsy-email-strip .jsy-entry{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:center;align-items:center;width:100%}.jsy-email-strip .jsy-entry a{color:#292524;text-decoration:none}.jsy-email-strip .jsy-entry a.jsy-entry-main{font-weight:700}';
+    doc.head.appendChild(style);
+  }
+  const strip = doc.querySelector('.jsy-email-strip .container') || doc.querySelector('.jsy-email-strip');
+  if (strip && !strip.querySelector('a[href="/d2c-brand-launch/"], a[href="/d2c-brand-launch"]')) {
+    strip.innerHTML = '<nav class="jsy-entry" aria-label="Choose a path"><a class="jsy-entry-main" href="/d2c-brand-launch/">Start a brand</a><a class="jsy-entry-main" href="/shop/">Shop stones</a><a href="/travel-group-gifts/">Travel groups and retreats</a></nav>';
+  }
+}
+
 export function patchHomeHeroCopy(doc) {
+  rebalanceHomeEntry(doc);
   const hero = doc.querySelector('#root section.relative, #root section[class*="min-h"], section.relative');
   if (hero) {
     const ps = [...hero.querySelectorAll('p')];
@@ -616,6 +630,22 @@ export function patchHomeHeroCopy(doc) {
         }
         if (!labeled) host.appendChild(doc.createTextNode('Explore Custom Orders'));
       }
+    }
+    const row = [...hero.querySelectorAll('a')].find(a => /Submit Your Inquiry/i.test((a.textContent || '').replace(/\s+/g, ' ')));
+    if (row && row.parentElement && !row.parentElement.querySelector('a[href="/d2c-brand-launch/"], a[href="/d2c-brand-launch"]')) {
+      const outline = [...hero.querySelectorAll('a')].find(a => /Explore Custom/i.test(a.textContent || ''));
+      const brand = doc.createElement('a');
+      brand.href = '/d2c-brand-launch/';
+      brand.className = outline ? outline.className : row.className;
+      const sample = outline && outline.querySelector('button');
+      if (sample) {
+        const btn = sample.cloneNode(false);
+        btn.textContent = 'Start a brand';
+        brand.appendChild(btn);
+      } else {
+        brand.textContent = 'Start a brand';
+      }
+      row.parentElement.appendChild(brand);
     }
   }
 
@@ -689,6 +719,45 @@ export function patchHomeHeroCopy(doc) {
   }
 }
 
+function onPageInquiryHash(doc) {
+  if (doc.getElementById('inquiry-form')) return '#inquiry-form';
+  if (doc.getElementById('jsy-quick-quote')) return '#jsy-quick-quote';
+  const form = doc.querySelector('form.jsy-form, form[action*="formsubmit.co"]');
+  if (!form) return '/inquiry/#inquiry-form';
+  if (!form.id) form.id = 'inquiry-form';
+  return '#' + form.id;
+}
+
+function parkContactDock(doc) {
+  const dock = doc.querySelector('nav.jsy-contact-dock');
+  const win = doc.defaultView;
+  if (!dock || !win || dock.dataset.jsyParkBound) return;
+  dock.dataset.jsyParkBound = '1';
+  const covers = () => {
+    const rect = dock.getBoundingClientRect();
+    if (rect.width < 2 || rect.height < 2) return false;
+    const points = [
+      [rect.left + 6, rect.top + rect.height / 2],
+      [rect.right - 6, rect.top + rect.height / 2],
+      [rect.left + rect.width / 2, rect.bottom - 4],
+    ];
+    for (const [x, y] of points) {
+      if (x < 0 || y < 0 || x > win.innerWidth || y > win.innerHeight) continue;
+      for (const el of doc.elementsFromPoint(x, y)) {
+        if (!el || el === dock || dock.contains(el)) continue;
+        if (el === doc.body || el === doc.documentElement) continue;
+        if (el.closest('form, button, input, textarea, select, .d2c-card, .te-card, .jsx-card, .jsy-primary')) return true;
+      }
+    }
+    return false;
+  };
+  const watch = () => dock.classList.toggle('is-parked', covers());
+  win.addEventListener('scroll', watch, { passive: true });
+  win.addEventListener('resize', watch);
+  win.setTimeout(watch, 0);
+  win.setTimeout(watch, 400);
+}
+
 export function ensureEmailDock(doc) {
   let dock = doc.querySelector('nav.jsy-contact-dock');
   if (!dock) {
@@ -706,13 +775,16 @@ export function ensureEmailDock(doc) {
     mail.textContent = 'Email us';
     dock.insertBefore(mail, dock.firstChild);
   }
-  if (!dock.querySelector('a[href*="inquiry"]')) {
+  if (!dock.querySelector('a[href*="inquiry"], a.jsy-dock-secondary')) {
     const inq = doc.createElement('a');
     inq.className = 'jsy-dock-secondary';
-    inq.href = '/inquiry/#inquiry-form';
+    inq.href = onPageInquiryHash(doc);
     inq.textContent = 'Send inquiry';
     dock.appendChild(inq);
   }
+  const inq = dock.querySelector('a.jsy-dock-secondary, a[href*="inquiry"]');
+  if (inq) inq.setAttribute('href', onPageInquiryHash(doc));
+  parkContactDock(doc);
 }
 
 export function patchContactCopy(doc) {
@@ -731,7 +803,7 @@ export function patchContactCopy(doc) {
         .replace(/Start with\s*,?\s*or send your inquiry here[^.]*/gi, 'Use the form below — no email app needed')
         .replace(/Start with WhatsApp,?\s*or send your inquiry here[^.]*/gi, 'Use the form below — no email app needed')
         .replace(/Your contact\s*[·•]\s*Apple/gi, 'Your contact · JSY Crystal')
-        .replace(/You can (?:share|attach|upload) reference photos[^.]*\.?/gi, 'This form does not upload files. Send reference photos to marketing@jsycrystal.com.')
+        .replace(/You can (?:share|attach|upload) reference photos[^.]*\.?/gi, 'Send reference photos to marketing@jsycrystal.com.')
         .replace(/\bHi,? Apple,?\s*/gi, '')
         .replace(/\s{2,}/g, ' ')
         .trim();
@@ -745,7 +817,7 @@ export function patchContactCopy(doc) {
   if (lead) {
     lead.textContent = 'Send our team a short brief in the form.';
   }
-  const photoLine = 'This form does not upload files. Send reference photos to marketing@jsycrystal.com.';
+  const photoLine = 'Send reference photos to marketing@jsycrystal.com.';
   for (const el of [...root.querySelectorAll('p, li')]) {
     if (el.childElementCount) continue;
     const t = el.textContent || '';
@@ -900,7 +972,7 @@ export function ensureQuickQuote(doc) {
 <label>What you need<textarea name="message" required maxlength="2000" rows="3" placeholder="Brand, market, stones, packaging, quantity"></textarea></label>
 <label>Quantity (optional)<select name="quantity_band"><option value="">Select…</option><option value="trial">Small trial order</option><option value="small-batch">Small batch</option><option value="reorder">Reorder</option><option value="not-sure">Not sure yet</option></select></label>
 <label>Website (optional)<input name="target_market_reference_sites" maxlength="300" placeholder="https://yourbrand.com"></label>
-<p class="jsy-photo-note">This form does not upload files. Send reference photos to marketing@jsycrystal.com.</p>
+<p class="jsy-photo-note" data-jsy-upload-note="1">Send reference photos to marketing@jsycrystal.com.</p>
 <button class="jsy-primary" type="submit">Send quick quote</button>
 </form></div>`;
   }
@@ -969,6 +1041,11 @@ export function startPublication(win, doc, loadLegacy) {
         removeCartUI(doc);
         ensureWhoWeWork(doc);
         ensureD2CBrandCard(doc);
+        if ((win.location.pathname || '/') === '/') {
+          const hasBrand = !!doc.querySelector('.jsy-email-strip a[href="/d2c-brand-launch/"], .jsy-email-strip a[href="/d2c-brand-launch"]');
+          const heroHas = !!doc.querySelector('section.relative a[href="/d2c-brand-launch/"], section.relative a[href="/d2c-brand-launch"]');
+          if (!hasBrand || !heroHas) patchHomeHeroCopy(doc);
+        }
         ensureBrandStart(doc);
         ensureQuickQuote(doc);
         ensureCollectionFit(doc);
@@ -1023,6 +1100,7 @@ export function startPublication(win, doc, loadLegacy) {
   ensureFooterLinks(doc);
       ensureOfficialContact(doc);
   removeCartUI(doc);
+  ensureEmailDock(doc);
   if (isStatic) return;
 
   const afterLegacy = () => {
