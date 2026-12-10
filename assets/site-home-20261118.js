@@ -1146,5 +1146,5 @@ export function startPublication(win, doc, loadLegacy) {
 }
 
 if (typeof window !== 'undefined' && typeof document !== 'undefined') {
-  startPublication(window, document, () => import('./home-image-20261118.js'));
+  startPublication(window, document, () => import('./home-image-20261118.js?v=20261209-yakov'));
 }
