@@ -172,6 +172,64 @@ function ensureD2CInquiryFields(form, precheck) {
   }
 }
 
+function hostIsGrid(el) {
+  if (!el) return false;
+  const inline = el.getAttribute?.('style') || '';
+  if (/display\s*:\s*grid/i.test(inline)) return true;
+  try {
+    const view = el.ownerDocument?.defaultView;
+    return !!(view && view.getComputedStyle(el).display === 'grid');
+  } catch (e) {
+    return false;
+  }
+}
+
+function placeInsideForm(form, el) {
+  const label = form.querySelector('label');
+  if (label) form.insertBefore(el, label);
+  else form.appendChild(el);
+}
+
+function tuckGridSupport(form) {
+  const host = form.parentElement;
+  if (!host || !hostIsGrid(host)) return;
+  const label = form.querySelector('label');
+  for (const el of [...host.children]) {
+    if (el === form) continue;
+    if (!el.matches?.('.jsy-need-near, .jsy-quote-note, .jsy-photo-note')) continue;
+    if (label) form.insertBefore(el, label);
+    else form.appendChild(el);
+  }
+}
+
+function gridHasCopyColumn(form) {
+  const host = form.parentElement;
+  if (!host || !hostIsGrid(host)) return false;
+  return [...host.children].some(el => {
+    if (el === form) return false;
+    if (el.matches?.('.jsy-need-near, .jsy-quote-note, .jsy-photo-note')) return false;
+    return !!((el.textContent || '').trim());
+  });
+}
+
+function settleUploadNotice(form, path) {
+  const scope = form.closest('section') || form.parentElement || form;
+  const photos = [...scope.querySelectorAll('.jsy-photo-note')];
+  const marked = scope.querySelector('[data-jsy-upload-note]');
+  const onD2C = /\/d2c-brand-launch\/?/.test(path || '');
+  if (onD2C || marked) {
+    photos.forEach(el => { if (!el.hasAttribute('data-jsy-upload-note')) el.remove(); });
+    return;
+  }
+  photos.slice(1).forEach(el => el.remove());
+  if (scope.querySelector('.jsy-photo-note')) return;
+  const note = form.ownerDocument.createElement('p');
+  note.className = 'jsy-photo-note';
+  note.setAttribute('data-jsy-upload-note', '1');
+  note.textContent = 'This form does not upload files. Send reference photos to marketing@jsycrystal.com.';
+  placeInsideForm(form, note);
+}
+
 export function upgradeInquiryForms(doc, win) {
   if (!doc) return;
   const path = (win?.location?.pathname || doc.defaultView?.location?.pathname || '/');
@@ -232,16 +290,14 @@ export function upgradeInquiryForms(doc, win) {
       if (btn) btn.insertAdjacentElement('beforebegin', sell);
       else form.appendChild(sell);
     }
-    const holder = form.parentElement;
-    const notes = holder ? [...holder.children].filter(el => el.classList && el.classList.contains('jsy-quote-note')) : [];
-    if (!notes.length) {
+    const scope = form.closest('section') || form.parentElement;
+    const skipGridNotes = gridHasCopyColumn(form);
+    if (!form.dataset.jsyQuick && !skipGridNotes && !(scope && scope.querySelector('.jsy-quote-note'))) {
       const note = form.ownerDocument.createElement('p');
       note.className = 'jsy-quote-note';
       note.textContent = 'To quote quickly, tell us: your shop type and website, the style or stones, quantity, and the ship-to country and date you need it.';
-      form.insertAdjacentElement('beforebegin', note);
-    } else {
-      for (const extra of notes.slice(1)) extra.remove();
-      if (form.previousElementSibling !== notes[0]) form.insertAdjacentElement('beforebegin', notes[0]);
+      if (hostIsGrid(form.parentElement)) placeInsideForm(form, note);
+      else form.insertAdjacentElement('beforebegin', note);
     }
     // Reply SLA near submit
     if (!form.querySelector('.jsy-reply-sla')) {
@@ -253,10 +309,8 @@ export function upgradeInquiryForms(doc, win) {
       else form.appendChild(sla);
     }
     // Supporting line near form (needs-based; never promise a catalog or price list)
-    const section = form.closest('section, .jsy-short-inquiry, div') || form.parentNode;
-    if (section && !form.dataset.jsyQuick) {
-      const old = section.querySelector('.jsy-catalog-near, .jsy-need-near');
-      const p = old || form.ownerDocument.createElement('p');
+    if (!form.dataset.jsyQuick && !skipGridNotes && !(scope && scope.querySelector('.jsy-need-near, .jsy-catalog-near'))) {
+      const p = form.ownerDocument.createElement('p');
       p.className = 'jsy-need-near';
       let helper = 'Tell us your quantity, stones, packaging and timeline. We reply within 24 business hours with suggestions and next steps.';
       if (/\/inquiry\/?/.test(path)) {
@@ -265,20 +319,12 @@ export function upgradeInquiryForms(doc, win) {
         helper = 'Start with your shop type, the style you want, and your estimated quantity. Add stones, tags or packaging if you already know them.';
       }
       p.textContent = helper;
-      if (!old) form.insertAdjacentElement('beforebegin', p);
+      if (hostIsGrid(form.parentElement)) placeInsideForm(form, p);
+      else form.insertAdjacentElement('beforebegin', p);
     }
     for (const extra of [...form.querySelectorAll('input[name="quantity"]')]) extra.closest('label')?.remove();
-    const photo = 'This form does not upload files. Send reference photos to marketing@jsycrystal.com.';
-    const parent = form.parentElement;
-    if (parent && !form.dataset.jsyQuick) {
-      const mentions = [...parent.children].filter(el => el !== form && /does not upload files/i.test(el.textContent || ''));
-      if (!mentions.length) {
-        const note = form.ownerDocument.createElement('p');
-        note.className = 'jsy-photo-note';
-        note.textContent = photo;
-        form.insertAdjacentElement('beforebegin', note);
-      }
-    }
+    if (!form.dataset.jsyQuick) settleUploadNotice(form, path);
+    tuckGridSupport(form);
     const product = productNameFor(doc, path);
     if (product) rememberProduct(form, product, false);
     if (!form.querySelector('a[href="/privacy/"]')) {
@@ -805,16 +851,40 @@ export function startPublication(win, doc, loadLegacy) {
   normalizeLinks(doc);
   ensureFormFields(doc);
   stripWhatsApp(doc);
+  let polishing = false;
+  function nodeMatters(node) {
+    if (!node || node.nodeType !== 1) return false;
+    const tag = (node.tagName || '').toUpperCase();
+    if (tag === 'FONT') return false;
+    return true;
+  }
   const observer = new win.MutationObserver(records => {
+    if (polishing) return;
+    let hrefChange = false;
+    let structural = false;
     for (const record of records) {
       if (record.type === 'attributes') {
-        normalizeLinks(record.target);
-        if (record.target.matches?.('a[href*="wa.me"]') && !(record.target.getAttribute('href') || '').includes('8613688980405')) record.target.remove();
-      } else for (const node of record.addedNodes) {
-        if (node.nodeType !== 1) continue;
-        normalizeLinks(node);
-        ensureFormFields(node);
-        stripWhatsApp(node);
+        if (record.attributeName === 'href') hrefChange = true;
+      } else if (record.type === 'childList') {
+        for (const node of record.addedNodes) {
+          if (nodeMatters(node)) structural = true;
+        }
+      }
+    }
+    if (!hrefChange && !structural) return;
+    polishing = true;
+    try {
+      if (hrefChange) {
+        for (const record of records) {
+          if (record.type !== 'attributes') continue;
+          normalizeLinks(record.target);
+          if (record.target.matches?.('a[href*="wa.me"]') && !(record.target.getAttribute('href') || '').includes('8613688980405')) record.target.remove();
+        }
+      }
+      if (structural) {
+        normalizeLinks(doc);
+        ensureFormFields(doc);
+        stripWhatsApp(doc);
         ensureEmailDock(doc);
         patchContactCopy(doc);
         upgradeInquiryForms(doc, win);
@@ -822,9 +892,11 @@ export function startPublication(win, doc, loadLegacy) {
         ensureSubnav(doc);
         ensurePrimaryNav(doc);
         ensureFooterLinks(doc);
-      ensureOfficialContact(doc);
+        ensureOfficialContact(doc);
         removeCartUI(doc);
       }
+    } finally {
+      polishing = false;
     }
   });
   observer.observe(doc.documentElement, {
