@@ -6,6 +6,12 @@
 
 ---
 
+## 2026-12-10 · 包挂页删掉圈出的马蹄扣图
+
+Apple 在 `/custom-beaded-bag-charms-keychains/` 的「What you can choose」里圈出「Clasp and ring」卡片上的三只马蹄钥匙扣图。这张图已删，卡片文字保留，并去掉这句前面的 “Concept image.”。
+
+她随后又发了定制页五步图、礼盒概念图、私牌页「What you can brand」五张图、D2C 虎眼卡片的圈选。这四处在上一批已经从线上删掉。重新打开线上页面，这四处都没有那些图。
+
 ## 2026-12-10 · 按 Apple 圈选删掉风格不一致的图、重复句和错位的兴趣勾选
 
 Apple 连续圈了几处，要求删除：
