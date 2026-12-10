@@ -615,7 +615,7 @@ export function patchHomeHeroCopy(doc) {
     if (h1) {
       h1.innerHTML = 'Natural stone jewelry<br><em class="italic" style="color: var(--gold);">for independent brands and boutique retailers</em>';
     }
-    if (ps[1]) ps[1].textContent = 'JSY develops natural-stone jewelry with independent brands and boutiques, from design through supply and packaging. Small-batch trial orders welcome.';
+    if (ps[1]) ps[1].textContent = 'JSY is a natural stone jewelry manufacturer for independent brands and boutiques. We develop custom designs, from the first idea through supply and packaging. Small-batch trial orders welcome.';
     if (ps[2] && !ps[2].classList.contains('jsy-moq-line')) ps[2].textContent = 'Crystal shops, boutiques and gift stores can order from the same pages.';
     const moq = hero.querySelector('.jsy-moq-line');
     if (moq) moq.remove();
