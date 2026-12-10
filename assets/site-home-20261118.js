@@ -179,11 +179,21 @@ export function upgradeInquiryForms(doc, win) {
       if (btn) btn.insertAdjacentElement('beforebegin', sell);
       else form.appendChild(sell);
     }
-    if (!(form.previousElementSibling && form.previousElementSibling.classList.contains('jsy-quote-note'))) {
+    const homeScope = form.closest('section') || form.parentElement;
+    const homeGrid = (() => {
+      const host = form.parentElement;
+      const inline = host?.getAttribute?.('style') || '';
+      return /display\s*:\s*grid/i.test(inline);
+    })();
+    if (!(homeScope && homeScope.querySelector('.jsy-quote-note'))) {
       const note = form.ownerDocument.createElement('p');
       note.className = 'jsy-quote-note';
       note.textContent = 'To quote quickly, tell us: your shop type and website, the style or stones, quantity, and the ship-to country and date you need it.';
-      form.insertAdjacentElement('beforebegin', note);
+      if (homeGrid) {
+        const label = form.querySelector('label');
+        if (label) form.insertBefore(note, label);
+        else form.appendChild(note);
+      } else form.insertAdjacentElement('beforebegin', note);
     }
     // Reply SLA near submit
     if (!form.querySelector('.jsy-reply-sla')) {
@@ -201,7 +211,15 @@ export function upgradeInquiryForms(doc, win) {
       const p = old || form.ownerDocument.createElement('p');
       p.className = 'jsy-need-near';
       p.textContent = 'Tell us your quantity, stones, packaging and timeline. We reply within 24 business hours with suggestions and next steps.';
-      if (!old) form.insertAdjacentElement('beforebegin', p);
+      if (!old) {
+        const host = form.parentElement;
+        const inline = host?.getAttribute?.('style') || '';
+        if (/display\s*:\s*grid/i.test(inline)) {
+          const label = form.querySelector('label');
+          if (label) form.insertBefore(p, label);
+          else form.appendChild(p);
+        } else form.insertAdjacentElement('beforebegin', p);
+      }
     }
     if (!form.querySelector('a[href="/privacy/"]')) {
       const privacy = form.ownerDocument.createElement('p');
@@ -908,16 +926,38 @@ export function startPublication(win, doc, loadLegacy) {
   normalizeLinks(doc);
   ensureFormFields(doc);
   stripWhatsApp(doc);
+  let polishing = false;
+  function nodeMatters(node) {
+    if (!node || node.nodeType !== 1) return false;
+    return (node.tagName || '').toUpperCase() !== 'FONT';
+  }
   const observer = new win.MutationObserver(records => {
+    if (polishing) return;
+    let hrefChange = false;
+    let structural = false;
     for (const record of records) {
       if (record.type === 'attributes') {
-        normalizeLinks(record.target);
-        if (record.target.matches?.('a[href*="wa.me"]') && !(record.target.getAttribute('href') || '').includes('8613688980405')) record.target.remove();
-      } else for (const node of record.addedNodes) {
-        if (node.nodeType !== 1) continue;
-        normalizeLinks(node);
-        ensureFormFields(node);
-        stripWhatsApp(node);
+        if (record.attributeName === 'href') hrefChange = true;
+      } else if (record.type === 'childList') {
+        for (const node of record.addedNodes) {
+          if (nodeMatters(node)) structural = true;
+        }
+      }
+    }
+    if (!hrefChange && !structural) return;
+    polishing = true;
+    try {
+      if (hrefChange) {
+        for (const record of records) {
+          if (record.type !== 'attributes') continue;
+          normalizeLinks(record.target);
+          if (record.target.matches?.('a[href*="wa.me"]') && !(record.target.getAttribute('href') || '').includes('8613688980405')) record.target.remove();
+        }
+      }
+      if (structural) {
+        normalizeLinks(doc);
+        ensureFormFields(doc);
+        stripWhatsApp(doc);
         ensureEmailDock(doc);
         patchContactCopy(doc);
         upgradeInquiryForms(doc, win);
@@ -925,7 +965,7 @@ export function startPublication(win, doc, loadLegacy) {
         ensureSubnav(doc);
         ensurePrimaryNav(doc);
         ensureFooterLinks(doc);
-      ensureOfficialContact(doc);
+        ensureOfficialContact(doc);
         removeCartUI(doc);
         ensureWhoWeWork(doc);
         ensureD2CBrandCard(doc);
@@ -933,6 +973,8 @@ export function startPublication(win, doc, loadLegacy) {
         ensureQuickQuote(doc);
         ensureCollectionFit(doc);
       }
+    } finally {
+      polishing = false;
     }
   });
   observer.observe(doc.documentElement, {

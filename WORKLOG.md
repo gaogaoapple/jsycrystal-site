@@ -6,6 +6,14 @@
 
 ---
 
+## 2026-12-10 · 翻译后询盘说明不再重复
+
+Chrome 把英文翻成中文时会用 `<font>` 包住文字。`upgradeInquiryForms` 以前靠英文 “does not upload files” 判断要不要再插一句，翻译后认不出来，MutationObserver 就不断加 `<p class="jsy-photo-note">`。D2C 页 `#inquiry-form` 是网格，这些新段落和 JS 插入的 need-near / quote-note 都变成额外的格子。
+
+现在用 `data-jsy-upload-note` 和 class 判断，D2C 左栏已有说明就不再插入。网格里的说明改放进表单内部，不再当网格兄弟节点。Observer 忽略 `<font>`，并用重入锁避免自己触发自己。询盘、联系、定制、商店和 D2C 都做了模拟翻译，说明段数量不再增加。title / H1 未改。`python3 tools/jsy_site.py check` problems 0。
+
+---
+
 ## 2026-12-09 · 全站不再展示起订数字和 EXW
 
 Apple 新规则：页面上不写具体起订件数，也不写 EXW（浏览器会译成工厂交货价）。
