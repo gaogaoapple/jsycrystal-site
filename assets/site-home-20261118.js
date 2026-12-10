@@ -549,6 +549,7 @@ export function ensureCollectionFit(doc) {
   const hero = root.querySelector('section.relative, section[class*="min-h"]');
   if (!hero) return;
   let section = doc.getElementById('complete-collection');
+  const created = !section;
   if (!section) {
     section = doc.createElement('section');
     section.id = 'complete-collection';
@@ -571,7 +572,7 @@ export function ensureCollectionFit(doc) {
     </div>
   </div>`;
   }
-  if (hero.nextElementSibling !== section) hero.insertAdjacentElement('afterend', section);
+  if (created) hero.insertAdjacentElement('afterend', section);
 }
 
 export function ensureBuyerPaths(doc) {
@@ -929,6 +930,7 @@ export function ensureBrandStart(doc) {
   const hero = root.querySelector('section.relative, section[class*="min-h"]');
   if (!hero) return;
   let block = doc.getElementById('jsy-brand-start');
+  const created = !block;
   if (!block) {
     block = doc.createElement('section');
     block.id = 'jsy-brand-start';
@@ -941,7 +943,7 @@ export function ensureBrandStart(doc) {
 <p style="display:flex;flex-wrap:wrap;gap:16px;margin:0"><a href="/d2c-brand-launch/" style="color:#92600a">See how a small-batch first order works</a><a href="/inquiry/" style="color:#92600a">Tell us about your brand and market</a></p>
 </div>`;
   }
-  if (hero.nextElementSibling !== block) hero.insertAdjacentElement('afterend', block);
+  if (created) hero.insertAdjacentElement('afterend', block);
 }
 
 export function ensureQuickQuote(doc) {
@@ -952,10 +954,9 @@ export function ensureQuickQuote(doc) {
   // "section" selector inserts the form before the hero. Wait for the hero.
   const hero = root.querySelector('section.relative, section[class*="min-h"]');
   if (!hero) return;
-  let block = doc.getElementById('jsy-quick-quote');
-  if (!block) {
-    block = doc.createElement('section');
-    block.id = 'jsy-quick-quote';
+  if (doc.getElementById('jsy-quick-quote')) return;
+  const block = doc.createElement('section');
+  block.id = 'jsy-quick-quote';
     block.style.cssText = 'padding:28px 20px 36px;background:#f7f5f2';
     block.innerHTML = `<div style="max-width:720px;margin:0 auto;background:#fff;border:1px solid #e7e5e4;border-radius:16px;padding:22px 22px 18px">
 <p class="jsx-eyebrow">Quick quote</p>
@@ -975,11 +976,10 @@ export function ensureQuickQuote(doc) {
 <p class="jsy-photo-note" data-jsy-upload-note="1">Send reference photos to marketing@jsycrystal.com.</p>
 <button class="jsy-primary" type="submit">Send quick quote</button>
 </form></div>`;
-  }
   const collection = doc.getElementById('complete-collection');
   const collectionFollowsHero = collection && (hero.compareDocumentPosition(collection) & 4);
   const anchor = collectionFollowsHero ? collection : hero;
-  if (anchor.nextElementSibling !== block) anchor.insertAdjacentElement('afterend', block);
+  anchor.insertAdjacentElement('afterend', block);
 }
 
 export function startPublication(win, doc, loadLegacy) {
