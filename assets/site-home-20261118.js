@@ -517,10 +517,16 @@ export function ensureD2CBrandCard(doc) {
     const box = h3.parentElement;
     if (!box) continue;
     const p = [...box.querySelectorAll('p')].find(el => /brand/i.test(el.textContent || ''));
-    if (p && !/small-batch first orders for new brands/.test(p.textContent || '')) {
-      const retired = '20' + '-piece mixed first orders for new brands';
-      const text = (p.textContent || '').replace(/\s+/g, ' ').trim().replace(new RegExp('\\\\.?\\\\s*' + retired + '\\\\.?', ''), '').replace(/\.\s*$/, '');
-      p.textContent = text + '. Small-batch first orders for new brands.';
+    if (p) {
+      const phrase = 'Small-batch first orders for new brands';
+      const raw = (p.textContent || '').replace(/\s+/g, ' ').trim();
+      const count = (raw.match(/small-batch first orders for new brands/gi) || []).length;
+      if (count !== 1) {
+        let text = raw.replace(/(?:\s*small-batch first orders for new brands\.?)+/gi, ' ').replace(/\s+/g, ' ').trim();
+        text = text.replace(/\.\s*$/, '');
+        const next = text ? text + '. ' + phrase + '.' : phrase + '.';
+        if (next !== raw) p.textContent = next;
+      }
     }
     const linked = box.closest('a[href="/d2c-brand-launch/"]') || box.querySelector('a[href="/d2c-brand-launch/"]');
     if (!linked && box.parentNode) {
@@ -560,11 +566,10 @@ export function ensureCollectionFit(doc) {
     <p class="text-xs tracking-[0.3em] uppercase mb-3 font-sans" style="color:var(--gold)">Complete your existing collection</p>
     <h2 class="text-3xl md:text-4xl font-light mb-4" style="font-family:'Cormorant Garamond',serif">A bracelet that fits the line you already sell</h2>
     <p class="text-stone-600 font-sans max-w-2xl mb-8 leading-relaxed">We start from what you already sell and develop with you. You need a piece your customers have a reason to buy: a natural stone bracelet that stacks with jewelry you already carry, a set that is ready to give as a gift, or a new style that is recognizably yours on the shelf. A first bracelet can open the work, but it is an opening, not the ceiling. We connect design, natural-stone selection, supply and packaging, so you have another way to sell and a little more room for margin.</p>
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-8">
       <figure class="m-0"><img src="/media/products/citrine-crystal-bracelet.webp" alt="Citrine bead bracelet in a warm gold colorway" width="600" height="600" loading="lazy" decoding="async" class="w-full h-auto rounded-xl"><figcaption class="text-xs font-sans text-stone-500 mt-2">Warm gold colorway</figcaption></figure>
       <figure class="m-0"><img src="/media/products/rose-quartz-crystal-bracelet.webp" alt="Rose quartz round bead bracelet" width="600" height="600" loading="lazy" decoding="async" class="w-full h-auto rounded-xl"><figcaption class="text-xs font-sans text-stone-500 mt-2">Round beads</figcaption></figure>
       <figure class="m-0"><img src="/media/products/amethyst-crystal-bracelet.webp" alt="Amethyst bead bracelet in purple" width="600" height="600" loading="lazy" decoding="async" class="w-full h-auto rounded-xl"><figcaption class="text-xs font-sans text-stone-500 mt-2">Purple colorway</figcaption></figure>
-      <figure class="m-0"><img src="/media/tiger-eye/t39-gold-tone-tiger-eye-gourd-charm-bracelet.webp" alt="Tiger eye bead bracelet with a gold-tone charm" width="800" height="800" loading="lazy" decoding="async" class="w-full h-auto rounded-xl"><figcaption class="text-xs font-sans text-stone-500 mt-2">Metal accent detail</figcaption></figure>
     </div>
     <div class="flex flex-wrap gap-4">
       <a href="/d2c-brand-launch/" class="inline-flex items-center bg-stone-900 text-white text-sm px-5 py-3 rounded-md font-sans">Start a brand collection</a>

@@ -158,3 +158,7 @@ details.jsy-optional-details input[type="checkbox"]{width:auto;max-width:none;fl
 .jsy-catalog-near{margin:0 0 12px;font-size:.92rem}
 .jsy-catalog-near a{font-weight:600;color:#1c1917}
 @media (max-width:980px){.jsx-hd .jsx-cta-catalog{display:none}}
+
+/* Keep optional interest checkboxes beside their labels, not stretched across the form. */
+.jsy-form .wh-checks label{display:flex;flex-direction:row;justify-content:flex-start;align-items:center;gap:8px;width:auto}
+.jsy-form .wh-checks input[type="checkbox"],.jsy-form input[type="checkbox"]{width:1.05rem;height:1.05rem;max-width:1.05rem;flex:0 0 auto;padding:0;margin:0;border-radius:3px}

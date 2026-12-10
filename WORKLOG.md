@@ -6,6 +6,23 @@
 
 ---
 
+## 2026-12-10 · 按 Apple 圈选删掉风格不一致的图、重复句和错位的兴趣勾选
+
+Apple 连续圈了几处，要求删除：
+
+1. 首页「Complete your existing collection」最右边「Metal accent detail」金属挂链图。剩三张天然石圆珠图，电脑端网格从 4 列改为 3 列。
+2. 首页 Jewelry Brands 卡片里「Small-batch first orders for new brands.」被脚本重复追加。判断是否已有这句话时区分了大小写，页面上是大写 S，脚本每次润色再追加。现在不区分大小写；若已重复，收成一句。
+3. `/shop/` 的男女虎眼石目录整块（Men's strands and stacking sets 和 Women's styles）。页内「New: tiger eye range」按钮改链到 `/tiger-eye-bracelets-wholesale/`，避免跳到已删除的锚点。独立的虎眼批发页未删。
+4. `/wholesale-crystal-bracelets/` 的「Stone pages and bag charms」：标题去掉 “and bag charms”，删掉白底虎眼石图和包挂概念图。
+5. `/custom-gemstone-bracelet/` 的「Build your spec in five choices」五张图删掉，步骤文字保留。同页「Logo tags, cards and gift boxes」右侧礼盒概念图删掉，左侧文字保留。
+6. `/private-label-jewelry/` 的「What you can brand」五张图删掉，卡片文字保留。引言里指向图片的 “Concept image on the pieces below.” 一并去掉。
+7. 询盘表「Interested in (optional)」整组勾选框删除（7 个页面）。勾选框曾被表单的 width:100% 拉宽，文字挤到右边。
+8. `/d2c-brand-launch/`「Stones that are easy to start with」里圈出的虎眼石卡片整张删除。这一行电脑端是 4 列，删后剩黄水晶、粉晶、紫水晶、黑玛瑙四张。
+
+首页脚本地址改为 `?v=20261209-cleanup`。共用样式 `static-shell-20261109.css` 加了 `?v=20261209-checks`。title 和 H1 未改。
+
+---
+
 ## 2026-12-10 · 首页脚本不再来回搬动区块
 
 首页打不开、一直转圈。`assets/site-home-20261118.js` 里 `ensureBrandStart` 和 `ensureCollectionFit` 都要求自己紧挨在首屏后面。页面里这两个区块已经排好。MutationObserver 把每次搬家当成新变化，两个函数就永远对调，浏览器主线程卡住。
