@@ -10,8 +10,8 @@
 
 从已合并的 main 另开分支，没有合并。
 
-1. `/contact/` 把询盘表放到联系卡片前面。手机和桌面都先看到表单。联系方式和原来的五个联系入口还在。表单前仍只有一句：Just your email and a few words. Send reference photos to marketing@jsycrystal.com。H1 未改。
-2. 询盘和联系页展开可选区后，每一项独占一行、撑满宽度。「Where do you sell?」和 D2C 勾选不再并排。收起时仍是邮箱、短留言、折叠区和发送。脚本仍把这些字段留在折叠区里。
+1. `/contact/` 把询盘表放到联系卡片前面。表单上的小标题从 Prefer to send an inquiry here? 改成 Send your inquiry，和询盘页一致。H1 未改。手机和桌面都先看到表单。联系方式和原来的五个联系入口还在。表单前仍只有一句：Just your email and a few words. Send reference photos to marketing@jsycrystal.com。
+2. 询盘和联系页展开可选区后，每一项独占一行。复选框不再被 width:100% 拉满，勾选和「I am launching a new e-commerce / D2C brand」靠在左边，紧挨在 Where do you sell? 下面。收起时仍是邮箱、短留言、折叠区和发送。
 3. D2C 虎眼卡片用同一条边框，图片底改成浅暖灰，白底抠图不再像缺图。没有换别的石头的照片。
 4. 黑玛瑙只留 Concept image，去掉 Ask if you want a current photo。
 5. Also available 里的青金、东陵玉、彩虹黑曜和七色混搭都链到本页 `#inquiry-form`。没有新开产品页。
