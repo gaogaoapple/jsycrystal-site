@@ -6,6 +6,18 @@
 
 ---
 
+## 2026-12-10 · 正文补上 natural stone jewelry manufacturer 和 custom designs
+
+以色列询盘 Yakov 的 WhatsApp 原句是在网上找 reliable manufacturer specializing in natural stone jewelry and custom designs。Search Console 里以色列没有查询记录，邮件原文也没写搜索词，所以不能确认他输入的关键词。按他的描述，在不改已有标题和 H1 的前提下，把这两个词组写进正文：
+
+- 首页首屏 H1 下的介绍句改为 “JSY is a natural stone jewelry manufacturer … We develop custom designs…”
+- 首页「Our Manufacturing Services」下的一句改为 “A custom natural stone jewelry manufacturer, from concept to finished bracelets and matching pieces.”
+- 首页 Organization 结构化数据 description 开头加上 natural stone jewelry manufacturer
+- OEM 页首段加上 “custom natural stone jewelry manufacturer”，并写明手链是通常的起点、需要时再加配套款
+- 定制页引言加上同一句
+
+首页 title 和 H1 未改，仍是 Natural Stone Jewelry for Independent Brands and Boutiques。
+
 ## 2026-12-10 · 商店页首屏去掉虎眼石按钮和男女虎眼石那句
 
 Apple 圈出 `/shop/` 首屏的「New: tiger eye range」按钮，并说不要这个按钮，也不要这个部分。按钮已删。首屏介绍里的 “plus a tiger eye range for men and women” 一并删掉，改成 “Wholesale bracelets in natural stone.”。H1 未改。独立的虎眼批发页和页脚链接未删。
