@@ -987,6 +987,61 @@ export function ensureQuickQuote(doc) {
   anchor.insertAdjacentElement('afterend', block);
 }
 
+
+export function ensureBuyerQuestions(doc) {
+  const path = doc.defaultView?.location?.pathname || '/';
+  if (path !== '/' && path !== '') return;
+  if (doc.getElementById('jsy-buyer-questions')) return;
+  const headings = [...doc.querySelectorAll('h2')];
+  const mfg = headings.find(h => /^Our Manufacturing Services$/i.test((h.textContent || '').trim()));
+  const anchor = mfg ? mfg.closest('section') : null;
+  if (!anchor) return;
+  const block = doc.createElement('section');
+  block.id = 'jsy-buyer-questions';
+  block.style.cssText = 'padding:72px 20px;background:#fafaf9;color:#1c1917';
+  block.innerHTML = `<div style="max-width:1040px;margin:0 auto">
+<p style="font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:#92600a;margin:0 0 10px;text-align:center">Before you inquire</p>
+<h2 style="font-family:'Cormorant Garamond',serif;font-weight:500;font-size:2.2rem;margin:0 0 12px;text-align:center">What buyers ask a natural stone jewelry manufacturer</h2>
+<p style="margin:0 auto 28px;max-width:720px;line-height:1.6;text-align:center;color:#57534e">If you are looking for a reliable manufacturer specializing in natural stone jewelry and custom designs, these are the points buyers usually want explained before they send a design.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px">
+<article style="background:#fff;border:1px solid #e7e5e4;border-radius:16px;padding:22px">
+<h3 style="font-family:'Cormorant Garamond',serif;font-size:1.35rem;margin:0 0 8px">Are you a natural stone jewelry manufacturer?</h3>
+<p style="margin:0;line-height:1.55;color:#44403c">Yes. JSY is a custom natural stone jewelry manufacturer at our factory in Ketang, Shanwei. Bracelets are the main line. We also develop matching pieces when a collection needs them.</p>
+</article>
+<article style="background:#fff;border:1px solid #e7e5e4;border-radius:16px;padding:22px">
+<h3 style="font-family:'Cormorant Garamond',serif;font-size:1.35rem;margin:0 0 8px">Can you make custom designs from my reference?</h3>
+<p style="margin:0;line-height:1.55;color:#44403c">Yes. Send a photo, a sketch, or a piece you already sell. We develop the custom design with you and confirm a sample before production. We do not change the design or substitute a stone without discussing it with you.</p>
+</article>
+<article style="background:#fff;border:1px solid #e7e5e4;border-radius:16px;padding:22px">
+<h3 style="font-family:'Cormorant Garamond',serif;font-size:1.35rem;margin:0 0 8px">Can I check the quality with a sample first?</h3>
+<p style="margin:0;line-height:1.55;color:#44403c">Yes. Many new brands start with a sample of each design to judge the stones, finishing, clasp and comfort. The sample fee is quoted for your project. Small-batch trial orders are welcome.</p>
+</article>
+<article style="background:#fff;border:1px solid #e7e5e4;border-radius:16px;padding:22px">
+<h3 style="font-family:'Cormorant Garamond',serif;font-size:1.35rem;margin:0 0 8px">Will my custom design stay confidential?</h3>
+<p style="margin:0;line-height:1.55;color:#44403c">A customer design can be kept confidential and exclusive to that customer. We can sign an NDA. We do not publish a customer’s design.</p>
+</article>
+<article style="background:#fff;border:1px solid #e7e5e4;border-radius:16px;padding:22px">
+<h3 style="font-family:'Cormorant Garamond',serif;font-size:1.35rem;margin:0 0 8px">Can you make a necklace and a matching bracelet?</h3>
+<p style="margin:0;line-height:1.55;color:#44403c">Bracelets are what we make most. If your design includes a matching necklace, send the reference and we will tell you plainly what we can produce in natural stone.</p>
+</article>
+<article style="background:#fff;border:1px solid #e7e5e4;border-radius:16px;padding:22px">
+<h3 style="font-family:'Cormorant Garamond',serif;font-size:1.35rem;margin:0 0 8px">Do I need separate suppliers for stones, logo tags and packaging?</h3>
+<p style="margin:0;line-height:1.55;color:#44403c">No. One team at our factory in Ketang handles the natural stones, stringing, logo tags, cards and packaging, so you work with one contact.</p>
+</article>
+<article style="background:#fff;border:1px solid #e7e5e4;border-radius:16px;padding:22px">
+<h3 style="font-family:'Cormorant Garamond',serif;font-size:1.35rem;margin:0 0 8px">Why is there no price list on the site?</h3>
+<p style="margin:0;line-height:1.55;color:#44403c">A quote depends on the natural stone, the custom design and the packaging. Send your reference and we quote that project. We do not publish a generic price list.</p>
+</article>
+<article style="background:#fff;border:1px solid #e7e5e4;border-radius:16px;padding:22px">
+<h3 style="font-family:'Cormorant Garamond',serif;font-size:1.35rem;margin:0 0 8px">How does a custom natural stone jewelry order start?</h3>
+<p style="margin:0;line-height:1.55;color:#44403c">Send the design, the stones you have in mind, and the market you sell to. We learn the brand first, then suggest the mix and a practical quote.</p>
+</article>
+</div>
+<p style="margin:28px 0 0;text-align:center"><a href="/inquiry/" style="display:inline-flex;align-items:center;background:#1c1917;color:#fff;text-decoration:none;padding:0 22px;height:44px;border-radius:6px;font-size:.9rem">Send your design for a quote</a></p>
+</div>`;
+  anchor.insertAdjacentElement('afterend', block);
+}
+
 export function startPublication(win, doc, loadLegacy) {
   injectHideStyle(doc);
   function normalizeLinks(root) {
@@ -1053,6 +1108,7 @@ export function startPublication(win, doc, loadLegacy) {
         }
         ensureBrandStart(doc);
         ensureQuickQuote(doc);
+        ensureBuyerQuestions(doc);
         ensureCollectionFit(doc);
       }
     } finally {
@@ -1132,6 +1188,7 @@ export function startPublication(win, doc, loadLegacy) {
         ensureD2CBrandCard(doc);
         ensureBrandStart(doc);
         ensureQuickQuote(doc);
+        ensureBuyerQuestions(doc);
         ensureCollectionFit(doc);
       }
     };

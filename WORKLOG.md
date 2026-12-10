@@ -6,6 +6,14 @@
 
 ---
 
+## 2026-12-10 · 首页增加买家最关心问题专区，并埋入 natural stone jewelry manufacturer
+
+Apple 要求按「在找天然石饰品制造和定制工厂」的客户来想，用这类询盘邮件和市场调研，把最关心的问题做成网站上的专门区域，逐条说明；这个过程也要埋最热门的搜索词。图片这轮不加，留给其他智能体补。
+
+专区放在首页「Our Manufacturing Services」后面，id `jsy-buyer-questions`。标题用 “What buyers ask a natural stone jewelry manufacturer”。引言沿用 Yakov 的说法：reliable manufacturer specializing in natural stone jewelry and custom designs。8 个问题：是否是制造商、能否按参考图做定制、能否先看样品、设计是否保密、能否做配套项链和手链、石料吊牌包装是否要分开找供应商、为什么没有公开价目、定制订单怎么开始。
+
+没有写具体起订数量，没有写价格或 EXW，没有写不锈钢、925、珍珠。首页 title 和 H1 未改。
+
 ## 2026-12-10 · 正文补上 natural stone jewelry manufacturer 和 custom designs
 
 以色列询盘 Yakov 的 WhatsApp 原句是在网上找 reliable manufacturer specializing in natural stone jewelry and custom designs。Search Console 里以色列没有查询记录，邮件原文也没写搜索词，所以不能确认他输入的关键词。按他的描述，在不改已有标题和 H1 的前提下，把这两个词组写进正文：
