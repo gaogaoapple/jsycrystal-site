@@ -6,6 +6,19 @@
 
 ---
 
+## 2026-12-10 · D2C 页补上新品牌常问的四件事
+
+只改 `/d2c-brand-launch/` 正文。title 和 H1 未动。
+
+1. 「Stones that are easy to start with」里虎眼旁边加了无图的 Black onyx 卡片，和青金、东陵玉同一写法。没有拿别的石头的图冒充黑玛瑙。
+2. 0 到 1 步骤后加一句：设计和参考图只用于该订单、不公开，可以签 confidentiality agreement (NDA)。没有承诺独家生产协议。
+3. Sampling 改成：新品牌可以先看实物样，核对石头、logo 件和包装，再决定小批量试单。没有写样品免费，也没有新加样品费。
+4. 底部询盘左栏原段落里补了 starter quote 通常包含手链、logo 件、包装和样品，并仍请把参考图发到 marketing@。`data-jsy-upload-note` 还在同一段上，没有给网格多加兄弟节点。
+
+`python3 tools/jsy_site.py check` problems 0。
+
+---
+
 ## 2026-12-10 · 翻译后询盘说明不再重复
 
 Chrome 把英文翻成中文时会用 `<font>` 包住文字。`upgradeInquiryForms` 以前靠英文 “does not upload files” 判断要不要再插一句，翻译后认不出来，MutationObserver 就不断加 `<p class="jsy-photo-note">`。D2C 页 `#inquiry-form` 是网格，这些新段落和 JS 插入的 need-near / quote-note 都变成额外的格子。
