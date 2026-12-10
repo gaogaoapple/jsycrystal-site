@@ -6,6 +6,10 @@
 
 ---
 
+## 2026-12-10 · 商店页首屏去掉虎眼石按钮和男女虎眼石那句
+
+Apple 圈出 `/shop/` 首屏的「New: tiger eye range」按钮，并说不要这个按钮，也不要这个部分。按钮已删。首屏介绍里的 “plus a tiger eye range for men and women” 一并删掉，改成 “Wholesale bracelets in natural stone.”。H1 未改。独立的虎眼批发页和页脚链接未删。
+
 ## 2026-12-10 · 包挂页删掉圈出的马蹄扣图
 
 Apple 在 `/custom-beaded-bag-charms-keychains/` 的「What you can choose」里圈出「Clasp and ring」卡片上的三只马蹄钥匙扣图。这张图已删，卡片文字保留，并去掉这句前面的 “Concept image.”。
