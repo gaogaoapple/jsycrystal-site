@@ -592,6 +592,34 @@ export function ensureBuyerPaths(doc) {
   else root.insertAdjacentElement('afterbegin', section);
 }
 
+const HERO_LEAD = 'We co-develop and supply natural stone jewelry with you. A physical sample can be made from a reference photo. Brand hardware and packaging can be added, and they are optional, not required.';
+const HERO_CTA = 'Send a reference photo or project brief';
+const HERO_SCRIM_CSS = '.from-black\\/85{background-color:rgba(24,16,11,.72);background-image:linear-gradient(105deg,rgba(18,12,8,.86) 0%,rgba(24,16,11,.78) 46%,rgba(32,22,16,.72) 100%)!important}section.relative .max-w-2xl>p.text-white\\/80{color:#fffaf3}section.relative .max-w-2xl a[href^="/inquiry"]{max-width:100%}section.relative .max-w-2xl a[href^="/inquiry"] button{white-space:normal;height:auto;min-height:3rem;line-height:1.35;text-align:left;max-width:100%}';
+
+function ensureHeroScrim(doc) {
+  let style = doc.getElementById('jsy-hero-scrim');
+  if (!style) {
+    style = doc.createElement('style');
+    style.id = 'jsy-hero-scrim';
+    doc.head.appendChild(style);
+  }
+  if (style.textContent !== HERO_SCRIM_CSS) style.textContent = HERO_SCRIM_CSS;
+}
+
+function labelHeroInquiry(host, doc) {
+  let labeled = false;
+  for (const node of [...host.childNodes]) {
+    if (node.nodeType === 3 && node.textContent.trim()) {
+      node.textContent = labeled ? '' : HERO_CTA;
+      labeled = true;
+    }
+  }
+  if (labeled) return;
+  const span = [...host.querySelectorAll('span')].find(s => s.childElementCount === 0);
+  if (span) span.textContent = HERO_CTA;
+  else host.appendChild(doc.createTextNode(HERO_CTA));
+}
+
 function rebalanceHomeEntry(doc) {
   if (!doc.getElementById('jsy-entry-css')) {
     const style = doc.createElement('style');
@@ -606,6 +634,7 @@ function rebalanceHomeEntry(doc) {
 }
 
 export function patchHomeHeroCopy(doc) {
+  ensureHeroScrim(doc);
   rebalanceHomeEntry(doc);
   const hero = doc.querySelector('#root section.relative, #root section[class*="min-h"], section.relative');
   if (hero) {
@@ -615,7 +644,7 @@ export function patchHomeHeroCopy(doc) {
     if (h1) {
       h1.innerHTML = 'Natural stone jewelry<br><em class="italic" style="color: var(--gold);">for independent brands and boutique retailers</em>';
     }
-    if (ps[1]) ps[1].textContent = 'JSY is a natural stone jewelry manufacturer for independent brands and boutiques. We develop custom designs, from the first idea through supply and packaging. Small-batch trial orders welcome.';
+    if (ps[1]) ps[1].textContent = HERO_LEAD;
     if (ps[2] && !ps[2].classList.contains('jsy-moq-line')) ps[2].textContent = 'Crystal shops, boutiques and gift stores can order from the same pages.';
     const moq = hero.querySelector('.jsy-moq-line');
     if (moq) moq.remove();
@@ -623,7 +652,11 @@ export function patchHomeHeroCopy(doc) {
     if (img) img.alt = 'Natural stone beads and finished bracelets';
     for (const a of [...hero.querySelectorAll('a')]) {
       const label = (a.textContent || '').replace(/\s+/g, ' ').trim();
-      if (/Submit Your Inquiry/i.test(label)) a.setAttribute('href', '/inquiry/#inquiry-form');
+      const href = a.getAttribute('href') || '';
+      if (/\/inquiry/i.test(href) || /Submit Your Inquiry|Send a reference photo or project brief/i.test(label)) {
+        a.setAttribute('href', '/inquiry/#inquiry-form');
+        labelHeroInquiry(a.querySelector('button') || a, doc);
+      }
       if (/Explore Custom/i.test(label)) {
         a.setAttribute('href', '/custom-gemstone-bracelet/');
         const host = a.querySelector('button') || a;
@@ -637,7 +670,7 @@ export function patchHomeHeroCopy(doc) {
         if (!labeled) host.appendChild(doc.createTextNode('Explore Custom Orders'));
       }
     }
-    const row = [...hero.querySelectorAll('a')].find(a => /Submit Your Inquiry/i.test((a.textContent || '').replace(/\s+/g, ' ')));
+    const row = [...hero.querySelectorAll('a')].find(a => /\/inquiry/i.test(a.getAttribute('href') || ''));
     if (row && row.parentElement && !row.parentElement.querySelector('a[href="/d2c-brand-launch/"], a[href="/d2c-brand-launch"]')) {
       const outline = [...hero.querySelectorAll('a')].find(a => /Explore Custom/i.test(a.textContent || ''));
       const brand = doc.createElement('a');
@@ -1203,5 +1236,5 @@ export function startPublication(win, doc, loadLegacy) {
 }
 
 if (typeof window !== 'undefined' && typeof document !== 'undefined') {
-  startPublication(window, document, () => import('./home-image-20261118.js?v=20261209-yakov'));
+  startPublication(window, document, () => import('./home-image-20261118.js?v=20261211-hero'));
 }
