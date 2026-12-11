@@ -6,6 +6,16 @@
 
 ---
 
+## 2026-12-11 · 首页首屏介绍句恢复成改写前的原文
+
+Owner 批准只恢复首页首屏 H1 下面那段介绍句，把 PR 58（合并 51ea0c2，父提交 1a33414）里删掉的搜索词写回去。
+
+恢复后的句子：JSY is a natural stone jewelry manufacturer for independent brands and boutiques. We develop custom designs, from the first idea through supply and packaging. Small-batch trial orders welcome.
+
+这句话同时写在预渲染 `index.html`、`assets/site-home-20261118.js` 的 `HERO_LEAD`（页面加载后由 `patchHomeHeroCopy` 写到首屏第二段），以及 `assets/home-image-20261118.js` 里 React 渲染的同一段。只改这一句。title、meta description、meta keywords、H1、主图、三个按钮、遮罩，以及 “Crystal shops, boutiques and gift stores can order from the same pages.” 未改。脚本地址改为 `?v=20261211-lead`。`404.html` 只改了同一条脚本地址，避免深链接入口继续拉旧缓存。
+
+---
+
 ## 2026-12-11 · 首页首屏遮罩改浅，珠子和大理石要能看清
 
 上一版暖深棕遮罩整张图都在 72% 到 86%，手链几乎变成黑色剪影。Apple 要求买家一眼看见天然石手链。现在改成左侧略深、向右边产品渐隐的暖棕色，手机上是更浅的一层，照片不换。介绍句补回 natural stone jewelry manufacturer，三层意思还在：一起开发和供货、参考图可做实物样品、品牌五金和包装可以加也可以不加。主按钮、title、H1 未改。脚本地址改为 `?v=20261211-hero2`。

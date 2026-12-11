@@ -592,7 +592,7 @@ export function ensureBuyerPaths(doc) {
   else root.insertAdjacentElement('afterbegin', section);
 }
 
-const HERO_LEAD = 'JSY is a natural stone jewelry manufacturer. We co-develop and supply with you. A physical sample can be made from a reference photo. Brand hardware and packaging can be added, and they are optional, not required.';
+const HERO_LEAD = 'JSY is a natural stone jewelry manufacturer for independent brands and boutiques. We develop custom designs, from the first idea through supply and packaging. Small-batch trial orders welcome.';
 const HERO_CTA = 'Send a reference photo or project brief';
 const HERO_SCRIM_CSS = '.from-black\\/85{background-color:transparent;background-image:linear-gradient(90deg,rgba(46,28,16,.62) 0%,rgba(46,28,16,.55) 40%,rgba(46,28,16,.28) 54%,rgba(40,24,14,.08) 68%,rgba(40,24,14,0) 82%)!important}@media (max-width:767px){.from-black\\/85{background-image:linear-gradient(180deg,rgba(46,28,16,.34) 0%,rgba(46,28,16,.42) 100%)!important}}section.relative h1,section.relative .max-w-2xl>p.text-white\\/80,section.relative .max-w-2xl>p.text-white\\/50{text-shadow:0 1px 2px rgba(28,16,10,.45)}section.relative .max-w-2xl>p.text-white\\/80{color:#fffaf3}section.relative .max-w-2xl>p.text-white\\/50{color:rgba(255,250,243,.92)}section.relative .max-w-2xl a[href^="/inquiry"]{max-width:100%}section.relative .max-w-2xl a[href^="/inquiry"] button{white-space:normal;height:auto;min-height:3rem;line-height:1.35;text-align:left;max-width:100%}';
 
@@ -1236,5 +1236,5 @@ export function startPublication(win, doc, loadLegacy) {
 }
 
 if (typeof window !== 'undefined' && typeof document !== 'undefined') {
-  startPublication(window, document, () => import('./home-image-20261118.js?v=20261211-hero2'));
+  startPublication(window, document, () => import('./home-image-20261118.js?v=20261211-lead'));
 }
