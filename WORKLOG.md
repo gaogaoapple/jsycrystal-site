@@ -6,6 +6,18 @@
 
 ---
 
+## 2026-12-14 · 可塘页地名由陆丰改为海丰县
+
+可塘镇属于广东省汕尾市海丰县，不是陆丰。`/ketang/` 把 Ketang 写成了 Lufeng，共 7 处，都改成 Haifeng County。
+
+- meta description、og:description、twitter:description、Article JSON-LD description：`Ketang, Lufeng, Shanwei` → `Ketang, Haifeng County, Shanwei`
+- 首屏介绍段：`Ketang Town, Lufeng, Shanwei, Guangdong` → `Ketang Town, Haifeng County, Shanwei, Guangdong`
+- FAQ 结构化数据和页面上的 FAQ 答案：`Ketang is a town in Lufeng, under Shanwei` → `Ketang is a town in Haifeng County, under Shanwei`
+
+title 和 H1 未改。全库再搜 Lufeng、lufeng、陆丰，没有别处把可塘写成陆丰。未改其他页面、首页标题、产品文案、图片、表单或起订说法。这是静态页，脚本未动。
+
+涉及文件：`ketang/index.html`、`WORKLOG.md`。验证：7 处对照原文替换，title 与 H1 与改前一致，仓库内不再出现 Lufeng。正式站要等该提交的 Pages 任务完成后再核对页面。
+
 ## 2026-12-11 · 首页首屏介绍句恢复成改写前的原文
 
 Owner 批准只恢复首页首屏 H1 下面那段介绍句，把 PR 58（合并 51ea0c2，父提交 1a33414）里删掉的搜索词写回去。
