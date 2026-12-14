@@ -6,6 +6,19 @@
 
 ---
 
+## 2026-12-14 · 从已有页面给博客加正文内链
+
+Search Console 当天：`/blog/` 是 URL is unknown to Google。`/blog/start-gemstone-bracelet-collection/` 是 Discovered - currently not indexed。文章已经从博客目录、OEM 页 Related 行和 `/d2c-brand-launch/` 链出，但博客目录本身没有从已收录页面链入。首页、批发页、商店和 how-it-works 原先都不链到博客。Sitemap 里这两个地址已经在，这次不改 sitemap。
+
+在买家会顺着读下去的两处正文各加一句，每句两个普通链接，没有 nofollow：
+
+- `/how-it-works/`「New brands」原段落后：`For a first stone mix, read` **7 gemstones to start a crystal bracelet collection** → `/blog/start-gemstone-bracelet-collection/`，`in our` **notes for bracelet brands** → `/blog/`。
+- `/importing-crystal-bracelets-from-china/`（主导航 Guides）收尾相关句后面：`If the stone types for that first message are not settled yet, read` 同一组链接和同一组锚文字。
+
+没有改这两页的 title、meta description、H1，也没有改已有句子里的关键词。页脚、首页、OEM 正文未动。这两页是静态 HTML，`site-20261122.js` 对 static 路由不改写正文，链接在首屏 HTML 里。
+
+涉及文件：`how-it-works/index.html`、`importing-crystal-bracelets-from-china/index.html`、`WORKLOG.md`。验证：对照 title 与 H1 与改前一致，新锚点是站内相对路径。正式站要等该提交的 Pages 任务完成后再核对。这次只开 PR，不合并。
+
 ## 2026-12-14 · 可塘页地名由陆丰改为海丰县
 
 可塘镇属于广东省汕尾市海丰县，不是陆丰。`/ketang/` 把 Ketang 写成了 Lufeng，共 7 处，都改成 Haifeng County。
