@@ -6,6 +6,13 @@
 
 ---
 
+## 2026-12-17 · 询盘来源与可选 Google 转化追踪
+
+- 在两个现有入口按需载入 `assets/jsy-tracking.js`。首页快捷询价和静态页均覆盖。只在 `assets/jsy-tracking-config.js` 填入公开的衡量 ID、Ads ID 与转化标签。四个值默认留空，未启用 Google 上报。表单来源记录独立运行。启用真实 ID 前核对隐私告知、同意设置、各目标及去重。表单和联系动作应使用不同标签，Google Ads 里的主要与次要设置需另行核实。
+- 同一标签页首次来源保留页面路径、外部来源站点、UTM 与可用点击标识。表单用普通字段传给 FormSubmit，保留原有主题、收件设置及成功路径。仅在存在有效提交标记、30 分钟内到达感谢页时报告一次，刷新与直接访问不算。回跳不能证明邮件送达。邮箱与消息入口点击单独统计。
+- 部署前检查了 54 个 HTML 文件及 sitemap 未变。隔离 DOM 测试覆盖 30 个静态表单、动态追加、跨页、模拟成功回跳、直接访问和刷新、两种联系动作、无 ID 与部分配置。没有向买家或业务邮箱发信，未测试真实后台收数。
+- 回退可用新提交恢复 `9454da260dfc7e29c76c70baff0355613735fddb` 的两个入口脚本，保留独立模块。仅需暂停 Google 上报时，清空四个配置值并重新部署即可。
+
 ## 2026-12-14 · 从已有页面给博客加正文内链
 
 Search Console 当天：`/blog/` 是 URL is unknown to Google。`/blog/start-gemstone-bracelet-collection/` 是 Discovered - currently not indexed。文章已经从博客目录、OEM 页 Related 行和 `/d2c-brand-launch/` 链出，但博客目录本身没有从已收录页面链入。首页、批发页、商店和 how-it-works 原先都不链到博客。Sitemap 里这两个地址已经在，这次不改 sitemap。

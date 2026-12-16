@@ -1037,5 +1037,7 @@ export function startPublication(win, doc, loadLegacy) {
 }
 
 if (typeof window !== 'undefined' && typeof document !== 'undefined') {
+  // Optional instrumentation must never block the existing site or forms.
+  void import('./jsy-tracking.js').catch(() => {});
   startPublication(window, document, () => import('./legacy-20261116.js'));
 }
