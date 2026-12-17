@@ -6,6 +6,13 @@
 
 ---
 
+## 2026-12-18 · 批发询价内容与订单规格说明
+
+- 调整 10 个静态页面的正文、示例、FAQ 与可选询价提示。目录为 beaded-phone-charms-straps、contact、custom-beaded-bag-charms-keychains、custom-gemstone-bracelet、d2c-brand-launch、how-it-works、inquiry、ketang、private-label-jewelry、wholesale-crystal-bracelets。保留原始 title、H1、canonical、联系方式及表单提交地址。站点地图仅更新对应页面的 lastmod。
+- 现有静态入口直接渲染，不替换旧 React 源项目、入口脚本、商品数据和追踪配置。表单收集同一标签页的来源、首访页和提交页。Google 目标的 ID 保持未配置。
+- 发布前核对补丁与原页面，静态站检查通过，51 组问答与结构化数据一致，9 个表单的来源传递和提交标记通过隔离模拟。未发送测试询盘。最终上线以 Pages 发布和正式站复核为准，站点地图提交、抓取及收录为不同状态。
+- 回退时用新的提交从 db042b8b58606b6386577a4ab0c89dc85fb4c1f9 恢复这 10 个目录的 index.html 和 sitemap.xml，保留其余维护内容与历史。
+
 ## 2026-12-17 · 三个批发着陆页按每款 100 件起订
 
 - 范围仅限 `private-label-jewelry/index.html`、`custom-gemstone-bracelet/index.html` 和 `custom-beaded-bag-charms-keychains/index.html`。首屏、表单、询价示例、相关摘要及 FAQ 统一每款 100 件。打样与大货分开。定制页删除个人订单和旧试单口径，包挂页修正产品、附件与数量说明。保养说明同步清理，正文和 FAQ 结构化数据保持一致。
