@@ -1,0 +1,39 @@
+/* Buyer-facing product details on the three inquiry pages. */
+.jsx-hero .jsx-sec {gap:clamp(22px,4vw,58px);grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding-block:clamp(32px,4vw,56px)}
+.jsx-hero h1 {font-size:clamp(2.15rem,3.5vw,3.15rem);line-height:1.07}
+.jsx-hero .jsy-example{margin:0;width:100%}
+.jsx-hero .jsy-example img {display:block;width:100%;max-width:none;height:auto;border-radius:12px}
+.jsx-hero .jsy-example figcaption{margin:10px 0 0;font-size:.87rem;line-height:1.5;color:#e7e5e4}
+.jsx-hero .jsx-btns .jsx-btn:first-child{background:#e6bd75;color:#241c13;font-weight:700}
+.jsy-choice{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(24px,5vw,68px);padding-block:44px}
+.jsy-choice figure{margin:0}
+.jsy-choice img{width:100%;height:auto;border-radius:12px;display:block}
+.jsy-choice p{margin:10px 0}
+.jsy-choice .jsx-eyebrow{font-weight:700;color:#855f23}
+.jsy-choice ul {margin:12px 0 18px;padding-left:1.2rem}
+.jsy-choice li{margin-bottom:6px}
+.jsy-choice a:not(.jsx-btn){text-underline-offset:.2em}
+.jsy-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.jsy-pair figcaption{font-weight:700;font-size:.9rem;margin-top:8px;color:#44403c}
+.jsy-choice .jsy-retail-note{margin-top:14px;color:#57534e;font-size:.88rem}
+.bc-grid.jsy-options{grid-template-columns:repeat(3,minmax(0,1fr))}
+.bc-grid.jsy-options img{height:auto;aspect-ratio:4/3;object-fit:cover}
+.jsy-brief #inquiry-form{gap:14px;margin-top:16px}
+#inquiry-form .jsy-order-note{color:#403427;font-size:.94rem;margin:0;line-height:1.4}
+#inquiry-form .jsy-reply-sla{margin:0;font-size:.91rem;line-height:1.5}
+#inquiry-form .jsy-optional-details summary {cursor:pointer;padding:9px 0}
+#inquiry-form input:not([type=checkbox]),#inquiry-form textarea,#inquiry-form select{font-size:16px}
+#inquiry-form textarea{min-height:100px}
+#inquiry-form button.jsy-primary{min-height:48px}
+@media(max-width:900px){
+  .jsx-hero .jsx-sec{grid-template-columns:1fr;gap:20px;padding-block:26px}
+  .jsx-hero .jsy-example{order:1}
+  .jsx-hero .jsx-facts {margin-top:12px;gap:4px 12px}
+  .jsx-hero h1{font-size:clamp(1.9rem,8.2vw,2.45rem);line-height:1.08}
+  .jsx-hero .jsy-example figcaption{font-size:.82rem}
+  .jsy-choice{grid-template-columns:1fr;padding-block:30px;gap:18px}
+  .jsy-choice .jsy-pair {max-width:520px}
+  .bc-grid.jsy-options{grid-template-columns:1fr}
+  .bc-grid.jsy-options img{max-height:310px;object-fit:contain}
+  #inquiry-form{scroll-margin-top:88px}
+}

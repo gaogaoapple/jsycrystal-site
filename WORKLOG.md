@@ -6,6 +6,13 @@
 
 ---
 
+## 2026-12-18 · 五个入口页的同页询价与规格图
+
+- 首页和工厂页加快找到报价表单的路径，包挂、按图定制、手链批发页收起非必填项。成品每款 100 件起，保留页面标题、H1、规范路径、联系方式、询价收件通道和感谢页。订单规格以具体确认为准。图像用于说明设计、选材、五金和包装选择，不作客户订单或生产记录。
+- 变更 index.html、404.html、factory/、custom-beaded-bag-charms-keychains/、custom-gemstone-bracelet/、wholesale-crystal-bracelets/ 的入口、日期为 20261218 的静态资源、站点地图与本记录。保留历史脚本、原商品数据和其他页面。询盘增加版本字段。互动事件仅在既有 GA4 配置生效时启用，未接入新账号。未发送测试邮件。
+- 发布检查包括入口资源、HTML 和问答、同页路径及隔离来源模拟。正式站预览、邮件送达及新版 Google 抓取各自核验。
+- 如需回滚，以发布前 36be15ac2cdd2c55ddd4727373b95ad73bc7853c 为基准，仅恢复上述页面与 sitemap 的相关改动，保留其他人的修改和历史文件。重新检查部署与线上入口。
+
 ## 2026-12-18 · 批发询价内容与订单规格说明
 
 - 调整 10 个静态页面的正文、示例、FAQ 与可选询价提示。目录为 beaded-phone-charms-straps、contact、custom-beaded-bag-charms-keychains、custom-gemstone-bracelet、d2c-brand-launch、how-it-works、inquiry、ketang、private-label-jewelry、wholesale-crystal-bracelets。保留原始 title、H1、canonical、联系方式及表单提交地址。站点地图仅更新对应页面的 lastmod。
