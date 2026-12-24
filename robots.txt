@@ -1,62 +1,24 @@
-# jsycrystal.com — public pages welcome; internal ops docs blocked from crawling.
-User-agent: *
-Allow: /
-Disallow: /content/
-Disallow: /AGENTS.md
-Disallow: /WORKLOG.md
-Disallow: /README.md
-Disallow: /docs/
-
+# JSY Crystal - one shared policy for public pages and site resources
 User-agent: Googlebot
-Allow: /
-Disallow: /content/
-Disallow: /AGENTS.md
-Disallow: /WORKLOG.md
-Disallow: /README.md
-Disallow: /docs/
-
 User-agent: Bingbot
-Allow: /
-Disallow: /content/
-Disallow: /AGENTS.md
-Disallow: /WORKLOG.md
-Disallow: /README.md
-Disallow: /docs/
-
-User-agent: GPTBot
-Allow: /
-Disallow: /content/
-Disallow: /AGENTS.md
-Disallow: /WORKLOG.md
-Disallow: /README.md
-Disallow: /docs/
-
 User-agent: OAI-SearchBot
-Allow: /
-Disallow: /content/
-
 User-agent: ChatGPT-User
-Allow: /
-Disallow: /content/
-
-User-agent: ClaudeBot
-Allow: /
-Disallow: /content/
-
+User-agent: GPTBot
 User-agent: Claude-SearchBot
-Allow: /
-Disallow: /content/
-
+User-agent: Claude-User
+User-agent: ClaudeBot
 User-agent: PerplexityBot
-Allow: /
-Disallow: /content/
-
-User-agent: Google-Extended
-Allow: /
-Disallow: /content/
-
+User-agent: Perplexity-User
 User-agent: Applebot
-Allow: /
+User-agent: Applebot-Extended
+User-agent: Google-Extended
+User-agent: *
 Disallow: /content/
+Disallow: /docs/
+Disallow: /tools/
+Disallow: /AGENTS.md
+Disallow: /WORKLOG.md
+Disallow: /README.md
+Allow: /
 
 Sitemap: https://jsycrystal.com/sitemap.xml
