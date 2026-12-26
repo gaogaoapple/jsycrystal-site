@@ -23,6 +23,7 @@
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "Organization",
+  "@id": "https://jsycrystal.com/#organization",
   "name": "JSY Crystal Jewelry",
   "url": "https://jsycrystal.com/",
   "logo": "https://jsycrystal.com/media/jsy-official-logo-reference.webp",
@@ -54,7 +55,7 @@
       "name": "Can the sample fee be credited against the bulk order?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The sample fee can be credited against the bulk order. Ask which fees qualify and how shipping and any new mold affect your quote."
+        "text": "A sample fee counts toward a bulk order only if your quote says so. Ask which fees qualify and how shipping and any new mold affect your quote."
       }
     },
     {
@@ -123,12 +124,13 @@
 <link rel="stylesheet" href="/assets/brand-series-20261219.css">
 <script type="module" src="/assets/brand-series-20261219.js"></script>
 
+<link rel="stylesheet" href="/assets/buyer-examples-20261226.css">
 </head>
 <body>
 <div id="root"><!--jsy:header--><header class="jsx-hd"><div class="jsx-hd-in"><a class="jsx-logo" href="/"><img src="/media/jsy-crystal-jewelry-logo-128.webp" alt="JSY Crystal Jewelry logo" width="48" height="48"><span>JSY Crystal Jewelry<small>One-stop custom bracelet solution</small></span></a><nav class="jsx-nav" aria-label="Main"><a href="/shop/">Products</a><a href="/wholesale-crystal-bracelets/">Wholesale / B2B</a><a href="/custom-gemstone-bracelet/">Custom & OEM</a><a href="/private-label-jewelry/" aria-current="page">Private Label</a><a href="/d2c-brand-launch/">D2C & E-Commerce Brands</a><a href="/custom-beaded-bag-charms-keychains/">Bag Charms & Keychains</a><a href="/importing-crystal-bracelets-from-china/">Guides</a></nav><a class="jsx-cta" href="/inquiry/">Get a Quote</a><details class="jsx-mnav"><summary>Menu</summary><nav aria-label="Mobile"><a href="/">Home</a><a href="/shop/">Products</a><a href="/wholesale-crystal-bracelets/">Wholesale / B2B</a><a href="/custom-gemstone-bracelet/">Custom & OEM</a><a href="/private-label-jewelry/">Private Label</a><a href="/d2c-brand-launch/">D2C & E-Commerce Brands</a><a href="/custom-beaded-bag-charms-keychains/">Bag Charms & Keychains</a><a href="/importing-crystal-bracelets-from-china/">Guides</a><a href="/inquiry/">Get a Quote</a><a href="mailto:marketing@jsycrystal.com?subject=Private%20label%20quote%20request%20%5BPL%5D">marketing@jsycrystal.com</a></nav></details></div></header><!--/jsy:header-->
 <section class="jsx-hero"><div class="jsx-sec">
 <div>
-<p class="jsy-minimum"><span>Wholesale only</span> <strong>Small-batch trial orders welcome</strong></p>
+<p class="jsy-minimum"><span>Wholesale orders</span> <strong>Personal custom orders are welcome.</strong></p>
 <h1>Private label gemstone bracelets, branded for your shop or jewelry brand</h1>
 <p class="jsx-lead">Choose a natural stone bracelet from our range. We make it in Ketang and add your logo tag, display card or gift box so it’s ready for your shop.</p>
 <div class="jsx-btns"><a class="jsx-btn" href="#inquiry-form">Get a private label quote</a></div>
@@ -165,6 +167,11 @@
 </div>
 </section>
 
+<section class="jsy-maker" id="first-pack" aria-labelledby="first-pack-title">
+<div class="jm-layout"><div><p class="jm-topic">Private label · Packaging options</p>
+<h2 id="first-pack-title">Where should my logo go on the first order?</h2>
+<p><strong>On the card.</strong> A printed backing card lets you try one identity across several stones. Share the card size and the way the bracelet should sit on it.</p><p><strong>On the bracelet.</strong> A small tag stays with the piece after unboxing. Check the logo at actual size and ask about engraving or tooling. A fitted gift box can be quoted separately.</p><p>We coordinate tags, cards and boxes with local suppliers. The minimum for each component may differ from the quantity per bracelet design.</p>
+<div class="jm-links"><a href="/d2c-brand-launch/#first-sample">Plan a first collection</a><a href="/factory/#sample-reference">Check a sample</a><a href="#inquiry-form">Ask about your label</a></div></div></div></section>
 <section class="jsx-soft"><div class="jsx-sec">
 <p class="jsx-eyebrow">Buyers</p>
 <h2>Who it suits</h2>
@@ -194,7 +201,7 @@
 <h2>Start a private label inquiry</h2>
 <p>Your email and a short note are enough. We reply within 24 business hours from <a href="mailto:marketing@jsycrystal.com?subject=Private%20label%20quote%20request%20%5BPL%5D">marketing@jsycrystal.com</a>.</p>
 <ul id="jsy-confirmed-lines">
-<li>The sample fee can be credited against the bulk order.</li>
+<li>A sample fee counts toward a bulk order only if your quote says so.</li>
 <li>A customer design can be kept exclusive to that customer.</li>
 <li>We can sign an NDA.</li>
 <li>We provide resellers with a product image pack.</li>
@@ -211,7 +218,7 @@
 <label>Your email (required)<input type="email" required maxlength="320" autocomplete="email" inputmode="email" placeholder="you@yourcompany.com" name="email"/></label>
 <label>What would you like to make? (required)<textarea name="message" required maxlength="2000" rows="4" placeholder="We need a small-batch trial of amethyst bracelets with 8 mm beads, our logo tag and a display card for our Texas boutique."></textarea></label>
 <label>Your shop / website / Instagram / Etsy link (optional)<input name="shop_link" maxlength="256" placeholder="https://"/></label>
-<label>Buyer type (optional)<select name="buyer_type"><option value="">Select…</option><option value="crystal shop">Crystal shop</option><option value="boutique">Boutique</option><option value="gift shop">Gift shop</option><option value="wellness or yoga studio">Wellness or yoga studio</option><option value="online, Etsy or Shopify">Online, Etsy or Shopify</option><option value="jewelry brand">Jewelry brand</option><option value="museum or tourist shop">Museum or tourist shop</option><option value="corporate or event gifts">Corporate or event gifts</option><option value="beauty brand">Beauty or personal care brand</option><option value="lifestyle brand">Lifestyle brand</option><option value="creative agency">Marketing or sourcing agency</option></select></label>
+<label>Buyer type (optional)<select name="buyer_type"><option value="">Select…</option><option value="personal custom order">Personal custom order</option><option value="crystal shop">Crystal shop</option><option value="boutique">Boutique</option><option value="gift shop">Gift shop</option><option value="wellness or yoga studio">Wellness or yoga studio</option><option value="online, Etsy or Shopify">Online, Etsy or Shopify</option><option value="jewelry brand">Jewelry brand</option><option value="museum or tourist shop">Museum or tourist shop</option><option value="corporate or event gifts">Corporate or event gifts</option><option value="beauty brand">Beauty or personal care brand</option><option value="lifestyle brand">Lifestyle brand</option><option value="creative agency">Marketing or sourcing agency</option></select></label>
 <details class="jsy-optional-details"><summary>Add your name or project details (optional)</summary><div class="jsy-form"><label>Your name<input maxlength="128" autocomplete="name" name="name"/></label><label>Brand, store or website (optional)<input maxlength="256" autocomplete="organization" name="organization"/></label><div class="jsy-field-row"><label>Delivery country<input maxlength="128" autocomplete="country-name" name="country"/></label></div></div></details>
 <div class="jsy-qualify" data-jsy-qualify="1"><label>Quantity per design (optional)<select name="quantity_band"><option value="">Select…</option><option value="trial">Small trial order</option><option value="small-batch">Small batch</option><option value="reorder">Reorder</option><option value="not-sure">Not sure yet</option></select></label><label>Needed by (optional)<input type="date" name="needed_by"/></label><label>Packaging needed (optional)<select name="packaging_needed"><option value="">Select…</option><option value="yes">Yes</option><option value="no">No</option><option value="not sure">Not sure</option></select></label></div>
 <label>Where do you sell? (optional)<select name="where_sell"><option value="">Select…</option><option value="store">Store</option><option value="online">Online</option><option value="both">Both</option></select></label>
@@ -227,7 +234,7 @@
 <div class="jsx-faq">
 <details><summary>What is the minimum for private label crystal bracelets?</summary><p>Small-batch trial orders welcome. Quantity is confirmed with the quote. We check any separate minimums for a shared bead and branded packaging with the quote.</p></details>
 <details><summary>Can a customer design be kept exclusive, and can you sign an NDA?</summary><p>We can sign an NDA and agree on design exclusivity. If a new mold is needed, confirm its ownership, who may use it and the terms for reuse in writing before tooling begins.</p></details>
-<details><summary>Can the sample fee be credited against the bulk order?</summary><p>The sample fee can be credited against the bulk order. Ask which fees qualify and how shipping and any new mold affect your quote.</p></details>
+<details><summary>Can the sample fee be credited against the bulk order?</summary><p>A sample fee counts toward a bulk order only if your quote says so. Ask which fees qualify and how shipping and any new mold affect your quote.</p></details>
 <details><summary>What can I brand, and do you provide images for listings?</summary><p>Your logo can go on a hang tag or charm, a card, and a gift box or pouch. We provide resellers with a product image pack. Tell us the quantity for tags and boxes and we will confirm.</p></details>
 <details><summary>How do I check timing for a first order or a reorder?</summary><p>For a first order, send the designs, quantities, packaging and delivery date. See our <a href="/oem-crystal-bracelet-manufacturer/">OEM page</a> for the production steps. For a reorder, include the previous order number or approved sample photo and flag changes to the logo, finish or packaging.</p></details>
 </div>

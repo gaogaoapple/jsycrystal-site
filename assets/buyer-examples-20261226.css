@@ -1,0 +1,15 @@
+/* Buyer examples and sample notes */
+.jsy-maker{--jm-ink:#382923;--jm-brass:#86502a;box-sizing:border-box;width:100%;max-width:1176px;margin:clamp(24px,4vw,60px) auto;padding:0 clamp(16px,3.2vw,38px);scroll-margin-top:110px;color:var(--jm-ink);text-align:left}
+.jsy-maker .jm-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(19px,3vw,44px);padding:clamp(21px,3.2vw,43px);background:#fbf6ee;border-top:1px solid #cbb192;align-items:center;border-radius:3px}
+.jsy-maker .jm-layout>div{min-width:0}
+.jsy-maker .jm-topic{font:600 11px/1.5 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.155em;margin:0 0 11px;color:var(--jm-brass)}
+.jsy-maker h2{font:500 clamp(29px,3.1vw,42px)/1.1 "Cormorant Garamond",Georgia,serif;color:var(--jm-ink);text-wrap:balance;letter-spacing:-.018em;margin:0 0 16px}
+.jsy-maker p{max-width:75ch;margin:0 0 13px;color:#50433e;font:400 16px/1.6 system-ui,sans-serif}
+.jsy-maker figure{margin:0;align-self:center;max-width:100%;width:100%}
+.jsy-maker figure img{width:100%;height:auto;display:block;border-radius:3px;max-height:none;box-shadow:none}
+.jsy-maker figcaption{font:400 12px/1.5 system-ui,sans-serif;color:#675853;padding:9px 0 0}
+.jsy-maker .jm-links{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:18px}
+.jsy-maker .jm-links a{font:600 14px/1.5 system-ui,sans-serif;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;color:#78401d;padding:6px 0}
+.jsy-maker .jm-links a:hover{color:#3d2010}
+.jsy-maker a:focus-visible{outline:2px solid #714424;outline-offset:3px}
+@media(min-width:850px){.jsy-maker .jm-layout:has(figure){grid-template-columns:1.07fr 1fr}}

@@ -24,6 +24,7 @@
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "Organization",
+  "@id": "https://jsycrystal.com/#organization",
   "name": "JSY Crystal Jewelry",
   "url": "https://jsycrystal.com/",
   "logo": "https://jsycrystal.com/media/jsy-official-logo-reference.webp",
@@ -41,7 +42,8 @@
   "name": "Wholesale equestrian keychains and bag charms",
   "serviceType": "Equestrian keychains, bag charms, and tiger's eye bracelet sets for tack shops",
   "url": "https://jsycrystal.com/equestrian-keychains-bag-charms/",
-  "provider": {"@type": "Organization", "name": "JSY Crystal Jewelry", "url": "https://jsycrystal.com/"},
+  "provider": {"@type": "Organization", "@id": "https://jsycrystal.com/#organization",
+  "name": "JSY Crystal Jewelry", "url": "https://jsycrystal.com/"},
   "areaServed": "US",
   "description": "Equestrian keychains, bag charms, and tiger's eye bracelet sets for tack shops, barn gift shops, and equestrian boutiques."
 }</script>
@@ -93,7 +95,7 @@ body:has(.eq-hero) #jsy-subnav{display:none}
 <p class="jsx-eyebrow">For tack shops, barn gift shops, and equestrian boutiques</p>
 <h1>Equestrian keychains and bag charms</h1>
 <p class="jsx-lead">Horseshoe keychains, engraved tags, and tiger's eye sets for tack shops. One team in Ketang makes the stone pieces and the metal hardware.</p>
-<ul class="jsx-facts"><li>A customer design can be kept exclusive</li><li>We can sign an NDA</li><li>Sample fee credited to the bulk order</li></ul>
+<ul class="jsx-facts"><li>A customer design can be kept exclusive</li><li>We can sign an NDA</li><li>Sample fee credit only if agreed in your quote</li></ul>
 <div class="jsx-btns"><a class="jsx-btn" href="#inquiry-form">Request a quote</a></div>
 </div>
 </div></section>
@@ -171,7 +173,7 @@ body:has(.eq-hero) #jsy-subnav{display:none}
 </div>
 <div>
 <p class="jsy-need-near">Equestrian Collection. Name the styles and a rough quantity.</p>
-<p class="jsy-quote-note" data-jsy-upload-note="1">To quote quickly, tell us: your shop type and website, the style or stones, quantity, and the ship-to country and date you need it. Send reference photos to marketing@jsycrystal.com.</p><form id="inquiry-form" class="jsy-form" action="https://formsubmit.co/84de44e7c16b22f5baa08c38d60c1461" method="POST">
+<p class="jsy-quote-note" data-jsy-upload-note="1">Tell us the style or stones you like and where you need the order. A shop link is optional. Send reference photos to marketing@jsycrystal.com.</p><form id="inquiry-form" class="jsy-form" action="https://formsubmit.co/84de44e7c16b22f5baa08c38d60c1461" method="POST">
 <input type="hidden" name="_subject" value="Website inquiry – Equestrian Collection"/>
 <input type="hidden" name="_template" value="table"/>
 <input type="hidden" name="_url" value="https://jsycrystal.com/equestrian-keychains-bag-charms/"/>
@@ -182,7 +184,7 @@ body:has(.eq-hero) #jsy-subnav{display:none}
 <label>Your email (required)<input type="email" required maxlength="320" autocomplete="email" inputmode="email" placeholder="you@yourcompany.com" name="email"/></label>
 <label>What would you like to make? (required)<textarea name="message" required maxlength="2000" rows="4" placeholder="Equestrian Collection. Horseshoe keychains and Golden Rein sets for a tack shop."></textarea></label>
 <div class="jsy-qualify" data-jsy-qualify="1">
-<label>Buyer type (optional)<select name="buyer_type"><option value="">Select…</option><option value="shop/boutique">Shop / boutique</option><option value="wholesaler/distributor">Wholesaler / distributor</option><option value="brand/private label">Brand / private label</option><option value="other">Other</option></select></label>
+<label>Buyer type (optional)<select name="buyer_type"><option value="">Select…</option><option value="personal custom order">Personal custom order</option><option value="shop/boutique">Shop / boutique</option><option value="wholesaler/distributor">Wholesaler / distributor</option><option value="brand/private label">Brand / private label</option><option value="other">Other</option></select></label>
 <label>Needed by (optional)<input type="date" name="needed_by"/></label>
 <label>Packaging needed (optional)<select name="packaging_needed"><option value="">Select…</option><option value="yes">Yes</option><option value="no">No</option><option value="not sure">Not sure</option></select></label>
 </div>

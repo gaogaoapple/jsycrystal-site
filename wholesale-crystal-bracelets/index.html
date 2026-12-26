@@ -23,6 +23,7 @@
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "Organization",
+  "@id": "https://jsycrystal.com/#organization",
   "name": "JSY Crystal Jewelry",
   "url": "https://jsycrystal.com/",
   "logo": "https://jsycrystal.com/media/jsy-official-logo-reference.webp",
@@ -42,7 +43,8 @@
   "url": "https://jsycrystal.com/wholesale-crystal-bracelets/",
   "provider": {
     "@type": "Organization",
-    "name": "JSY Crystal Jewelry",
+    "@id": "https://jsycrystal.com/#organization",
+  "name": "JSY Crystal Jewelry",
     "url": "https://jsycrystal.com/"
   },
   "areaServed": [
@@ -174,12 +176,13 @@
 <link rel="stylesheet" href="/assets/brand-series-20261219.css">
 <script type="module" src="/assets/brand-series-20261219.js"></script>
 
+<link rel="stylesheet" href="/assets/buyer-examples-20261226.css">
 </head>
 <body>
 <div id="root"><!--jsy:header--><header class="jsx-hd"><div class="jsx-hd-in"><a class="jsx-logo" href="/"><img src="/media/jsy-crystal-jewelry-logo-128.webp" alt="JSY Crystal Jewelry logo" width="48" height="48"><span>JSY Crystal Jewelry<small>One-stop custom bracelet solution</small></span></a><nav class="jsx-nav" aria-label="Main"><a href="/shop/">Products</a><a href="/wholesale-crystal-bracelets/" aria-current="page">Wholesale / B2B</a><a href="/custom-gemstone-bracelet/">Custom & OEM</a><a href="/private-label-jewelry/">Private Label</a><a href="/d2c-brand-launch/">D2C & E-Commerce Brands</a><a href="/custom-beaded-bag-charms-keychains/">Bag Charms & Keychains</a><a href="/importing-crystal-bracelets-from-china/">Guides</a></nav><a class="jsx-cta jsx-cta-need" href="#inquiry-form">Get a Quote</a><details class="jsx-mnav"><summary>Menu</summary><nav aria-label="Mobile"><a href="/">Home</a><a href="/shop/">Products</a><a href="/wholesale-crystal-bracelets/">Wholesale / B2B</a><a href="/custom-gemstone-bracelet/">Custom & OEM</a><a href="/private-label-jewelry/">Private Label</a><a href="/d2c-brand-launch/">D2C & E-Commerce Brands</a><a href="/custom-beaded-bag-charms-keychains/">Bag Charms & Keychains</a><a href="/importing-crystal-bracelets-from-china/">Guides</a><a href="#inquiry-form">Get a Quote</a><a href="mailto:marketing@jsycrystal.com?subject=Wholesale%20bracelet%20quote%20request%20%5BWB%5D">marketing@jsycrystal.com</a></nav></details></div></header><!--/jsy:header-->
 <section class="jsx-hero"><div class="jsx-sec">
 <div>
-<p class="jsx-eyebrow">Wholesale only · <strong>Small-batch trial orders welcome</strong></p>
+<p class="jsx-eyebrow">Wholesale · <strong>Personal custom orders are welcome.</strong></p>
 <h1>Wholesale crystal and gemstone bracelets for shops</h1>
 <p>Compare quantities for one style, order an existing design or add your label. Our team in Ketang quotes the bracelet and your choice of packaging.</p>
 <div class="jsx-btns"><a class="jsx-btn" href="#inquiry-form">Get a quote</a><a href="#souvenir-bracelet" style="display:inline-flex;align-items:center;color:#684617;text-decoration:underline;text-underline-offset:4px;padding:10px 0">See a gift shop design</a></div>
@@ -311,6 +314,11 @@
 </ol>
 <p>Brief, then sample, then approve, then produce. The same path links <a href="/how-it-works/">how it works</a>, <a href="/custom-gemstone-bracelet/">custom bracelets</a>, <a href="/shop/">Products</a> · <a href="/wholesale-crystal-bracelets/">wholesale</a>, <a href="/private-label-jewelry/">private label</a>, <a href="/oem-crystal-bracelet-manufacturer/">OEM</a>, and <a href="/d2c-brand-launch/">D2C brand launch</a>. Timing is confirmed on the quote.</p></section>
 
+<section class="jsy-maker" id="trial-and-reorder" aria-labelledby="trial-and-reorder-title">
+<div class="jm-layout"><div><p class="jm-topic">Wholesale · Trial orders and restocking</p>
+<h2 id="trial-and-reorder-title">Can I start with a few styles and reorder the bestsellers?</h2>
+<p>Send the quantity for each design and list wrist sizes within each style. We check which sizes can share a run and confirm each minimum in your quote. A shared logo tag does not automatically combine different designs.</p><p>For example, tell us how many tiger eye bracelets you want in each bead size. Ask for the sample fee, the first run and a possible repeat order to be quoted separately. Keep the sample so the next batch can be compared in similar light.</p>
+<div class="jm-links"><a href="/factory/#sample-reference">See the factory sample guide</a><a href="/oem-crystal-bracelet-manufacturer/#repeat-orders">Review reorder details</a><a href="#inquiry-form">Discuss a trial order</a></div></div></div></section>
 <section class="jsx-sec" id="buyer-decision">
 <p class="jsx-eyebrow">Before you inquire</p>
 <h2>How to compare quotes for bulk crystal bracelets</h2>
@@ -353,7 +361,7 @@
 <label>What would you like to make? (required)<textarea name="message" required maxlength="2000" rows="3" placeholder="Please quote a small-batch trial of one 8 mm tiger eye design in plain bags, shipping to Canada."></textarea></label>
 <details class="jsy-optional-details"><summary>Add more details (optional)</summary><div class="jsy-form"><label>Your name<input maxlength="128" autocomplete="name" name="name"/></label><label>Brand, store or website (optional)<input maxlength="256" autocomplete="organization" name="organization"/></label><div class="jsy-field-row"><label>Delivery country<input maxlength="128" autocomplete="country-name" name="country"/></label></div></div>
 <label>Your shop / website / Instagram / Etsy link (optional)<input name="shop_link" maxlength="256" placeholder="https://"/></label>
-<label>Buyer type (optional)<select name="buyer_type"><option value="">Select…</option><option value="crystal shop">Crystal shop</option><option value="boutique">Boutique</option><option value="gift shop">Gift shop</option><option value="online, Etsy or Shopify">Online, Etsy or Shopify</option><option value="jewelry brand">Jewelry brand</option><option value="museum or tourist shop">Museum or tourist shop</option><option value="corporate or event gifts">Corporate or event gifts</option><option value="beauty brand">Beauty or personal care brand</option><option value="lifestyle brand">Lifestyle brand</option><option value="creative agency">Marketing or sourcing agency</option></select></label>
+<label>Buyer type (optional)<select name="buyer_type"><option value="">Select…</option><option value="personal custom order">Personal custom order</option><option value="crystal shop">Crystal shop</option><option value="boutique">Boutique</option><option value="gift shop">Gift shop</option><option value="online, Etsy or Shopify">Online, Etsy or Shopify</option><option value="jewelry brand">Jewelry brand</option><option value="museum or tourist shop">Museum or tourist shop</option><option value="corporate or event gifts">Corporate or event gifts</option><option value="beauty brand">Beauty or personal care brand</option><option value="lifestyle brand">Lifestyle brand</option><option value="creative agency">Marketing or sourcing agency</option></select></label>
 
 <div class="jsy-qualify" data-jsy-qualify="1"><label>Quantity per design (optional)<select name="quantity_band"><option value="">Select…</option><option value="trial">Small trial order</option><option value="small-batch">Small batch</option><option value="reorder">Reorder</option><option value="not-sure">Not sure yet</option></select></label><label>Needed by (optional)<input type="date" name="needed_by"/></label><label>Packaging needed (optional)<select name="packaging_needed"><option value="">Select…</option><option value="yes">Yes</option><option value="no">No</option><option value="not sure">Not sure</option></select></label></div>
 <label>Where do you sell? (optional)<select name="where_sell"><option value="">Select…</option><option value="store">Store</option><option value="online">Online</option><option value="both">Both</option></select></label>
