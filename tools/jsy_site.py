@@ -496,8 +496,14 @@ def check():
             print(f"H1 {u}: {h1} h1 tags in raw HTML")
         if "manus-runtime" in s:
             print(f"MANUS {u}"); bad += 1
-        if "formsubmit.co" in s and "_next" not in s and is_static(s):
-            print(f"FORM {u}: static form without _next"); bad += 1
+        if "formsubmit.co" in s:
+            print(f"FORM {u}: retired endpoint"); bad += 1
+        for block in re.findall(r"<form\b.*?</form>", s, re.S | re.I):
+            required = ('action="https://api.web3forms.com/submit"', 'name="access_key" value="50d11b05-d1b5-4d6b-8e18-732b22f5af7a"',
+                        'name="redirect" value="https://jsycrystal.com/thank-you/"',
+                        'name="email"', 'name="message"', 'name="botcheck"')
+            if any(marker not in block for marker in required):
+                print(f"FORM {u}: check delivery settings"); bad += 1
         txt = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", re.sub(r"<(script|style)\b.*?</\1>", "", body, flags=re.S)))
         if len(txt) < 1500:
             print(f"THIN {u}: {len(txt)} chars of raw text")
