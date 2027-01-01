@@ -41,11 +41,31 @@
 <section class="jsx-sec" style="max-width:760px;text-align:center;padding-top:80px;padding-bottom:80px">
 <p class="jsx-eyebrow">Inquiry sent</p>
 <h1 style="font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(2.2rem,5vw,3.2rem);margin:0 0 16px">Thank you — your inquiry has been submitted</h1>
+<p id="inquiry-receipt" hidden style="overflow-wrap:anywhere"></p>
 <p>We reply within 24 business hours to the email address you entered.</p>
 <p>Our team works on China time (GMT+8). If you write late in your evening, the reply may land the next morning on your side.</p>
-<p>Please also check your spam or promotions folder. Direct email: <a href="mailto:marketing@jsycrystal.com">marketing@jsycrystal.com</a>.</p>
+<p>Check your spam folder, too. If you have no reply after 24 business hours, email <a href="mailto:marketing@jsycrystal.com">marketing@jsycrystal.com</a> so we can check your request.</p>
 <div class="jsx-btns" style="justify-content:center;margin-top:22px">
-<a class="jsx-btn" href="mailto:marketing@jsycrystal.com">Email our team</a>
+<a class="jsx-btn" id="inquiry-followup" href="mailto:marketing@jsycrystal.com">Email our team</a>
+<script>
+// Read before the deferred tracking module consumes this tab's confirmation.
+// No buyer input, reference in the page URL, or extra storage.
+try {
+  const item = JSON.parse(sessionStorage.getItem('jsy.pending.v2'));
+  const age = Date.now() - item?.time;
+  if (age >= 0 && age < 1800000 && /^(?:[a-f0-9]{32}|[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12})$/i.test(item.id)) {
+    const receipt = document.getElementById('inquiry-receipt');
+    receipt.textContent = 'Save your inquiry reference: ' + item.id;
+    receipt.hidden = false;
+    const email = document.getElementById('inquiry-followup');
+    email.textContent = 'Email us with this reference';
+    email.addEventListener('click', event => {
+      event.preventDefault();
+      location.href = 'mailto:marketing@jsycrystal.com?subject=' + encodeURIComponent('JSY inquiry follow-up ' + item.id);
+    });
+  }
+} catch { /* Keep the plain email link when storage is unavailable. */ }
+</script>
 <a class="jsx-btn jsx-btn-ghost" href="/shop/" style="border:1px solid #d6d3d1;color:#1c1917;background:#fff">Browse wholesale bracelets</a>
 </div>
 <p style="margin-top:28px"><a href="/custom-gemstone-bracelet/">Custom bracelets</a> · <a href="/private-label-jewelry/">Private label</a> · <a href="/travel-group-gifts/">Travel group gifts</a> · <a href="/corporate-gifts/">Corporate gifts</a> · <a href="/how-it-works/">How it works</a></p>
